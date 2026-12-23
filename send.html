@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send invitations</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#fbf3e2;color:#33141a;max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;color:#701624}h2{font-size:1.1rem;color:#701624}
+.card{background:#fff;border:1px solid #e2c998;border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-top:12px}
+input[type=text],input[type=tel],textarea{width:100%;padding:11px;border:1px solid #bba;border-radius:8px;font:inherit;margin-top:4px}
+.choice label{font-weight:400;border:1px solid #e2c998;border-radius:8px;padding:10px;margin-top:8px}
+button{font:inherit;font-weight:600;border:1px solid #701624;background:#fff;color:#701624;border-radius:8px;padding:9px 14px;margin:8px 6px 0 0;cursor:pointer}
+button.main{background:#701624;color:#fff}
+.err{color:#b00020;margin-top:8px;white-space:pre-line}
+.row{border-top:1px solid #eee;padding:10px 0;overflow-wrap:anywhere}
+.tag{font-size:.8rem;border-radius:20px;padding:2px 9px;background:#eee}
+.Sent{background:#d5f0d5}.Failed{background:#fbd5d5}.Check{background:#ffe9b0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Send invitations</h1>
+<div class="card">
+  <label for="name">Guest name (as it should appear)</label>
+  <input type="text" id="name" maxlength="80" placeholder="श्री रमेशजी एवं परिवार">
+  <label for="phone">WhatsApp number</label>
+  <input type="tel" id="phone" placeholder="10-digit number, or +country code">
+  <div id="more" hidden>
+    <label>Invite for</label>
+    <div class="choice">
+      <label><input type="radio" name="v" value="a"> All functions</label>
+      <label><input type="radio" name="v" value="r"> Reception only</label>
+    </div>
+    <button id="preview">Preview</button>
+    <button class="main" id="send">Send on WhatsApp</button>
+  </div>
+  <div class="err" id="err"></div>
+</div>
+<div class="card" id="confirm" hidden>
+  <h2 id="ask"></h2>
+  <p>WhatsApp cannot report back to this page. Please tell me what happened.</p>
+  <button class="main" data-s="Sent">Sent</button>
+  <button data-s="Failed" data-r="Number is not on WhatsApp">Not on WhatsApp</button>
+  <button data-s="Failed" data-r="">Not sent, other reason</button>
+</div>
+<div class="card">
+  <h2>Sheet</h2>
+  <p id="sum"></p>
+  <button id="csv">Download sheet (Excel / Google Sheets)</button>
+  <div id="list"></div>
+</div>
+<details class="card">
+  <summary><b>Add many guests at once</b></summary>
+  <p>Paste from your guest sheet: name, number, then <b>all</b> or <b>reception</b>. One guest per line.</p>
+  <textarea id="bulk" rows="5"></textarea>
+  <button id="addBulk">Add to sheet</button>
+  <div class="err" id="bulkErr"></div>
+</details>
+<p><small>The guest sheet is saved only in this browser on this device. Always use the same one, and download a copy after each sending session.</small></p>
+<script src="content.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},W=window.WEDDING,KEY='invite-log-v1',log=[],current=null;
+function say(m){$('err').textContent=m}
+if(!W){say('content.js has a mistake (often a missing quote or comma). Sending is switched off until it is fixed.');$('send').disabled=true;return}
+try{log=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){say('This browser is not saving the sheet. Use normal (not private) Chrome or Safari.')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(log))}catch(e){say('Could not save. Download the sheet now.')}draw()}
+function number(s){var t=String(s).trim(),plus=t[0]==='+',d=t.replace(/[\s()+-]/g,'');
+  if(!/^\d+$/.test(d))return null;
+  if(plus&&d.slice(0,2)!=='91')return d.length>=8&&d.length<=15?d:null;
+  if(d.length===11&&d[0]==='0')d=d.slice(1);
+  if(d.length===10&&!plus)d='91'+d;
+  return /^91[6-9]\d{9}$/.test(d)?d:null}
+function link(name,v){var b=new TextEncoder().encode(JSON.stringify({n:name,v:v})),s='';b.forEach(function(c){s+=String.fromCharCode(c)});
+  return new URL('index.html',location.href.split('#')[0]).href+'#i='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function version(){var r=document.querySelector('[name=v]:checked');return r?r.value:''}
+$('name').oninput=function(){$('more').hidden=!this.value.trim()};
+$('preview').onclick=function(){if(!version())return say('Choose All functions or Reception only.');say('');open(link($('name').value.trim(),version()),'_blank')};
+function send(row){
+  if(location.protocol==='file:')return say('Publish the website first. A link from a file on your device will not open for guests.');
+  var msg=(row.v==='a'?W.whatsappAll:W.whatsappReception).split('{name}').join(row.n).split('{link}').join(link(row.n,row.v));
+  row.s='Check';row.r='Opened WhatsApp, not yet confirmed';row.t=new Date().toLocaleString('en-IN');save();ask(row);
+  var u='https://wa.me/'+row.p+'?text='+encodeURIComponent(msg),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function ask(row){current=row;$('confirm').hidden=false;$('ask').textContent='Did the message to '+row.n+' go?'}
+$('send').onclick=function(){
+  var n=$('name').value.trim(),p=number($('phone').value),v=version();
+  if(!n)return say('Enter the guest name.');
+  if(!p){if($('phone').value.trim()){log.unshift({n:n,p:$('phone').value.trim(),v:v||'r',s:'Failed',r:'Invalid phone number',t:new Date().toLocaleString('en-IN')});save()}return say('That phone number is not valid. Please check it.')}
+  if(!v)return say('Choose All functions or Reception only.');
+  var old=log.filter(function(x){return x.p===p})[0];
+  if(old&&old.s==='Sent'&&!confirm('This number already got an invite ('+old.n+'). Send again?'))return;
+  say('');
+  log=log.filter(function(x){return x!==old&&!(x.n===n&&x.r==='Invalid phone number')});
+  var row={n:n,p:p,v:v};log.unshift(row);send(row);
+  $('name').value='';$('phone').value='';$('more').hidden=true;document.querySelectorAll('[name=v]').forEach(function(r){r.checked=false})};
+document.querySelectorAll('#confirm button').forEach(function(b){b.onclick=function(){
+  if(!current)return;var r=b.dataset.r;
+  if(b.dataset.s==='Failed'&&!r){r=prompt('Why was it not sent?');if(r===null)return;r=r||'Not sent'}
+  current.s=b.dataset.s;current.r=r||'';current=null;$('confirm').hidden=true;save()}});
+function btn(t,f){var b=document.createElement('button');b.textContent=t;b.onclick=f;return b}
+function draw(){
+  var L=$('list');L.textContent='';
+  var c={};log.forEach(function(x){c[x.s]=(c[x.s]||0)+1});
+  $('sum').textContent=log.length+' guests · '+(c.Sent||0)+' sent · '+(c.Failed||0)+' not sent · '+(c.Check||0)+' to confirm · '+(c.Pending||0)+' pending';
+  log.forEach(function(x){
+    var d=document.createElement('div');d.className='row';
+    var h=document.createElement('div');h.textContent=x.n+' · +'+x.p.replace(/^\+/,'')+' · '+(x.v==='a'?'All functions':'Reception')+' ';
+    var t=document.createElement('span');t.className='tag '+x.s;t.textContent=x.s==='Check'?'To confirm':x.s==='Failed'?'Not sent':x.s;h.appendChild(t);
+    var s=document.createElement('small');s.textContent=[x.r,x.t].filter(Boolean).join(' · ');
+    d.append(h,s,document.createElement('br'));
+    var ok=x.r!=='Invalid phone number'&&number('+'+x.p.replace(/^\+/,''));
+    if(ok&&x.s!=='Sent')d.appendChild(btn(x.s==='Pending'?'Send':'Send again',function(){send(x)}));
+    if(x.s==='Check')d.appendChild(btn('Update status',function(){ask(x);scrollTo(0,0)}));
+    d.appendChild(btn('Delete',function(){if(confirm('Delete '+x.n+'?')){log.splice(log.indexOf(x),1);if(current===x){current=null;$('confirm').hidden=true}save()}}));
+    L.appendChild(d)})}
+$('addBulk').onclick=function(){
+  var bad=[],keep=[];
+  $('bulk').value.split('\n').forEach(function(line){
+    if(!line.trim())return;
+    var c=line.split(line.indexOf('\t')>-1?'\t':',').map(function(s){return s.trim()}),p=number(c[1]||''),w=(c[2]||'').toLowerCase(),v=w.indexOf('all')===0?'a':w.indexOf('rec')===0?'r':'';
+    if(!c[0]||!p||!v){bad.push((!c[0]?'Name missing':!p?'Bad number':'Write all or reception')+': '+line);keep.push(line)}
+    else if(log.some(function(x){return x.p===p})){bad.push('Already in sheet: '+line)}
+    else log.push({n:c[0],p:p,v:v,s:'Pending',r:'',t:''})});
+  $('bulk').value=keep.join('\n');$('bulkErr').textContent=bad.join('\n');save()};
+$('csv').onclick=function(){
+  function q(s){s=String(s||'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+  var rows=[['Name','Number','Invite for','Status','Reason','Time']].concat(log.map(function(x){var p=x.p.replace(/^91(\d{10})$/,'91-$1');return [x.n,p,x.v==='a'?'All functions':'Reception only',x.s==='Check'?'Not confirmed':x.s==='Failed'?'Not sent':x.s,x.r,x.t]}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n')],{type:'text/csv'}));a.download='invitation-sheet.csv';document.body.appendChild(a);a.click();a.remove()};
+draw();
+})();
+</script>
+</body>
+</html>

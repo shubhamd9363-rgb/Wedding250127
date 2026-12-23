@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>शुभ विवाह — शुभम् संग श्रुति</title>
+<meta property="og:title" content="शुभ विवाह — शुभम् संग श्रुति">
+<meta property="og:description" content="सादर निमंत्रण">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--m:#701624;--d:#4a0c17;--i:#fbf3e2;--g:#c9993f;--l:#e2bc6e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--d);color:var(--m);font-family:TiroW,'Noto Serif Devanagari',serif;line-height:1.75;text-align:center}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3,.y{font-family:YatraW,TiroW,serif;font-weight:400;line-height:1.5}
+img{display:block;margin:0 auto;max-width:100%}
+main{max-width:480px;margin:0 auto;background:var(--i);overflow:hidden}
+section{position:relative;padding:46px 26px;background:radial-gradient(circle at 50% 0,#fffaf0,var(--i) 70%)}
+section.dark{background:radial-gradient(circle at 50% 30%,#85202f,var(--d));color:var(--i)}
+.dark h2,.dark h3{color:var(--l)}
+.frame:before{content:"";position:absolute;inset:12px;border:1px solid var(--g);outline:3px double var(--g);outline-offset:-8px;pointer-events:none}
+.rule{width:150px;height:14px;margin:14px auto;background:linear-gradient(var(--g),var(--g)) left/60px 1px no-repeat,linear-gradient(var(--g),var(--g)) right/60px 1px no-repeat;position:relative}
+.rule:after{content:"";position:absolute;left:70px;top:2px;width:9px;height:9px;background:var(--g);transform:rotate(45deg)}
+h2{font-size:1.7rem}h3{font-size:1.25rem;margin-top:22px}
+.name{font-size:2.5rem}.small{font-size:.92rem}
+#guest{background:#fff8e8;border:1px solid var(--g);border-radius:40px;display:inline-block;padding:6px 26px;margin-bottom:22px;overflow-wrap:anywhere;max-width:100%}
+.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.count div{width:72px;border:1px solid var(--l);border-radius:36px 36px 8px 8px;padding:14px 0 8px}
+.count b{display:block;font-size:1.7rem;font-weight:400;color:var(--l)}
+ol{list-style:none;margin-top:18px;position:relative}
+ol:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dotted var(--g)}
+li{position:relative;background:#fffaf0;border:1px solid var(--g);border-radius:14px;padding:10px;margin-bottom:18px}
+li .y{display:block;font-size:1.2rem}
+.btn{display:inline-block;background:linear-gradient(#f0d28c,#c9993f);color:var(--d);border:0;border-radius:40px;padding:11px 24px;margin:8px 4px;font:1.05rem YatraW,TiroW,serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px #0005}
+.pair{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pair img{width:42%}
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;perspective:1400px;overflow:hidden}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,#0000 0 22px,#0002 22px 24px),linear-gradient(135deg,#861e2e,#470a15);border:2px solid var(--g);box-shadow:inset 0 0 0 9px #470a15,inset 0 0 0 11px var(--g);transition:transform 1.7s cubic-bezier(.6,0,.3,1)}
+.door.a{left:0;transform-origin:left}.door.b{right:0;transform-origin:right}
+.door i{position:absolute;top:50%;width:18px;height:18px;border:3px solid var(--l);border-radius:50%}
+.door.a i{right:18px}.door.b i{left:18px}
+.open .door.a{transform:rotateY(-105deg)}.open .door.b{transform:rotateY(105deg)}
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,370px);max-height:88vh;background:var(--i);border-radius:190px 190px 18px 18px;border:3px solid var(--g);outline:1px solid var(--g);outline-offset:6px;padding:26px 18px 16px;transition:opacity .5s}
+.seal .gn{height:min(16vh,120px)}.seal .vv{width:66%;margin:6px auto}
+.open .seal{opacity:0}
+.toran{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+.toran span{display:flex;flex-direction:column;align-items:center}
+.toran u{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#ffd35a,#e8790c);margin-top:-3px}
+.toran s{width:11px;height:24px;background:#3f7a2e;border-radius:50% 0/60% 0;transform:rotate(45deg);margin-top:2px}
+#sound{position:fixed;right:14px;bottom:14px;z-index:9;width:48px;height:48px;border-radius:50%;border:2px solid var(--l);background:var(--m);color:var(--l);font-size:1.3rem;cursor:pointer;display:none}
+.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:60% 0;background:#f2971d;z-index:11;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(40px,108vh) rotate(540deg)}}
+.hid{opacity:0;transform:translateY(24px)}
+section>*{transition:opacity .9s,transform .9s}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.petal{display:none}}
+</style>
+</head>
+<body class="locked">
+<div id="cover">
+  <div class="door a"><i></i></div><div class="door b"><i></i></div>
+  <div class="seal">
+    <img class="gn" data-art="ganesh_m" alt="श्री गणेश">
+    <p class="y" data-t="familyTitle"></p>
+    <img class="vv" data-art="vivah_m" alt="शुभ विवाह">
+    <p class="guestline small" hidden></p>
+    <button class="btn" id="openBtn">निमंत्रण खोलें</button>
+  </div>
+  <div class="toran"></div>
+</div>
+<main>
+  <section class="frame">
+    <img data-art="kalash_m" style="width:74px" alt="कलश">
+    <h2 data-t="mantra"></h2>
+    <p data-t="verse1"></p><p data-t="verse2"></p>
+  </section>
+  <section class="dark">
+    <div id="guest" hidden style="color:#701624"><span class="small">सेवा में,</span><br><span class="y" id="guestName"></span></div>
+    <p data-t="greeting"></p><p data-t="blessing"></p>
+    <h1 class="name" data-t="groom" style="color:var(--l);margin-top:18px"></h1>
+    <p class="small" data-t="groomGrand"></p><p class="small" data-t="groomParents"></p>
+    <p style="margin:14px 0 8px">संग</p>
+    <img data-art="haath_g" style="width:150px" alt="">
+    <h1 class="name" data-t="bride" style="color:var(--l)"></h1>
+    <p class="small" data-t="brideGrand"></p><p class="small" data-t="brideParents"></p>
+    <div class="rule"></div>
+    <p id="message"></p>
+  </section>
+  <section class="frame">
+    <div class="pair"><img data-art="ghoda_m" alt=""><img data-art="doli_m" alt=""></div>
+    <h2 data-t="dateText" style="margin-top:18px"></h2>
+    <p data-t="tithi"></p>
+  </section>
+  <section class="dark">
+    <h2 id="countTitle">शुभ घड़ी में शेष</h2>
+    <div class="count"><div><b id="cd">0</b>दिन</div><div><b id="ch">0</b>घंटे</div><div><b id="cm">0</b>मिनट</div></div>
+  </section>
+  <section>
+    <h2 id="progTitle"></h2><div class="rule"></div>
+    <ol id="events"></ol>
+  </section>
+  <section class="frame">
+    <div class="pair" style="justify-content:center"><img data-art="shehnaiL_m" style="width:32%" alt=""><img data-art="shehnaiR_m" style="width:32%" alt=""></div>
+    <h2>विवाह स्थल</h2>
+    <h3 data-t="venueName" style="margin-top:4px"></h3>
+    <p data-t="venueAddress"></p>
+    <a class="btn" id="map" target="_blank" rel="noopener">रास्ता देखें</a>
+    <a class="btn" id="cal" target="_blank" rel="noopener">कैलेंडर में जोड़ें</a>
+    <div class="allonly"><h3>बारात</h3><p data-t="baraat"></p></div>
+  </section>
+  <section class="dark">
+    <h3 style="margin-top:0">ननिहाल पक्ष</h3><p data-t="nanihal"></p>
+    <h3>विनीत</h3><p data-t="vineet"></p>
+    <h3>स्नेहप्रार्थी</h3><p data-t="snehprarthi"></p>
+    <div class="rule"></div>
+    <h3 style="margin-top:0">प्रेषक</h3>
+    <p class="y" data-t="senderName"></p><p class="small" data-t="senderAddress"></p>
+    <div id="phones"></div>
+    <img data-art="ganesh_g" style="width:70px;margin-top:22px" alt="">
+    <p style="height:40px"></p>
+  </section>
+</main>
+<button id="sound" aria-label="संगीत चालू या बंद">♫</button>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<script src="art.js"></script>
+<script src="content.js"></script>
+<script>
+(function(){
+var W=window.WEDDING,$=function(i){return document.getElementById(i)};
+if(!W||!window.ART){document.body.className='';document.body.innerHTML='<p style="color:#fff;padding:40px">निमंत्रण लोड नहीं हो सका। कृपया पेज दोबारा खोलें।<br><small>(Owner: check content.js for a missing quote or comma.)</small></p>';return}
+/* guest details travel inside the link */
+var g={n:'',v:'r'};
+try{var p=location.hash.match(/i=([\w-]+)/);if(p){var b=atob(p[1].replace(/-/g,'+').replace(/_/g,'/'));g=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,function(c){return c.charCodeAt(0)})))}}catch(e){}
+var all=g.v==='a';
+document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=W[e.dataset.t]||''});
+document.querySelectorAll('[data-art]').forEach(function(e){e.src=ART[e.dataset.art]});
+if(g.n){$('guest').hidden=false;$('guestName').textContent=g.n;var c=document.querySelector('.guestline');c.hidden=false;c.textContent=g.n}
+$('message').textContent=all?W.messageAll:W.messageReception;
+$('progTitle').textContent=all?'वैवाहिक कार्यक्रम':'स्वागत समारोह';
+(all?W.events:[W.reception]).forEach(function(ev){var li=document.createElement('li'),a=document.createElement('span'),t=document.createElement('span');a.className='y';a.textContent=ev[0];t.textContent=ev[1];li.append(a,t);$('events').appendChild(li)});
+document.querySelectorAll('.allonly').forEach(function(e){e.hidden=!all});
+W.phones.forEach(function(n){var a=document.createElement('a');a.className='btn';a.href='tel:+91'+n;a.textContent='📞 '+n;$('phones').appendChild(a)});
+$('map').href=W.mapLink;
+var start=new Date(all?W.startAll:W.startReception);
+function z(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,'')}
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('शुभम् संग श्रुति — शुभ विवाह')+'&dates='+z(start)+'/'+z(new Date('2027-01-25T23:59:00+05:30'))+'&location='+encodeURIComponent(W.venueName+', '+W.venueAddress);
+function tick(){var s=Math.max(0,start-Date.now());$('cd').textContent=Math.floor(s/864e5);$('ch').textContent=Math.floor(s/36e5)%24;$('cm').textContent=Math.floor(s/6e4)%60;if(!s)$('countTitle').textContent='शुभ घड़ी आ गई'}
+tick();setInterval(tick,20000);
+var t=document.querySelector('.toran');for(var i=0;i<17;i++){var s=document.createElement('span');s.innerHTML='<u></u>'.repeat(i%2?3:6)+'<s></s>';t.appendChild(s)}
+var m=$('music'),sb=$('sound'),wanted=true;
+function play(){var r=m.play();if(r)r.then(function(){sb.textContent='♫'}).catch(function(){sb.textContent='▶'})}
+sb.onclick=function(){if(m.paused){wanted=true;play()}else{wanted=false;m.pause();sb.textContent='🔇'}};
+document.addEventListener('visibilitychange',function(){if($('cover'))return;if(document.hidden)m.pause();else if(wanted)play()});
+$('openBtn').onclick=function(){
+  this.disabled=true;m.volume=.8;play();sb.style.display='block';
+  $('cover').classList.add('open');
+  for(var i=0;i<28;i++){var q=document.createElement('div');q.className='petal';q.style.left=Math.random()*100+'vw';q.style.animationDuration=3+Math.random()*3+'s';q.style.animationDelay=Math.random()*1.5+'s';if(i%3==0)q.style.background='#c4243c';document.body.appendChild(q);setTimeout(function(e){e.remove()},8000,q)}
+  setTimeout(function(){$('cover').remove();document.body.classList.remove('locked');scrollTo(0,0)},1800);
+};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('hid');io.unobserve(e.target)}})});
+document.querySelectorAll('section>*').forEach(function(e){e.classList.add('hid');io.observe(e)})}
+})();
+</script>
+</body>
+</html>
