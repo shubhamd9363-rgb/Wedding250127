@@ -9,158 +9,314 @@
 <meta property="og:description" content="सादर निमंत्रण">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{--m:#701624;--d:#4a0c17;--i:#fbf3e2;--g:#c9993f;--l:#e2bc6e}
+:root{--m:#741727;--d:#3d0712;--i:#fbf1dc;--g:#c9973c;--l:#f0cc7a;--c:#c4243c}
+html[data-theme=gulabi]{--m:#a63a5b;--d:#6b1f3a;--i:#fff4f1;--g:#c58b62;--l:#ffd9b8;--c:#e8708c}
+html[data-theme=mor]{--m:#0d5c63;--d:#05262f;--i:#f2f6e9;--g:#b99a3e;--l:#ecd579;--c:#1f9e8f}
+html[data-theme=raat]{--m:#2b2a63;--d:#0b0b26;--i:#f5f0e4;--g:#b7954f;--l:#f3d68a;--c:#7b5cc4}
+html[data-theme=kesariya]{--m:#9c3d0a;--d:#5a1d04;--i:#fff6df;--g:#c98a12;--l:#ffd45c;--c:#e8590c}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--d);color:var(--m);font-family:TiroW,'Noto Serif Devanagari',serif;line-height:1.75;text-align:center}
+body{background:var(--d);color:var(--m);font-family:TiroW,'Noto Serif Devanagari',serif;line-height:1.75;text-align:center;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
 h1,h2,h3,.y{font-family:YatraW,TiroW,serif;font-weight:400;line-height:1.5}
-img{display:block;margin:0 auto;max-width:100%}
-main{max-width:480px;margin:0 auto;background:var(--i);overflow:hidden}
-section{position:relative;padding:46px 26px;background:radial-gradient(circle at 50% 0,#fffaf0,var(--i) 70%)}
-section.dark{background:radial-gradient(circle at 50% 30%,#85202f,var(--d));color:var(--i)}
-.dark h2,.dark h3{color:var(--l)}
-.frame:before{content:"";position:absolute;inset:12px;border:1px solid var(--g);outline:3px double var(--g);outline-offset:-8px;pointer-events:none}
-.rule{width:150px;height:14px;margin:14px auto;background:linear-gradient(var(--g),var(--g)) left/60px 1px no-repeat,linear-gradient(var(--g),var(--g)) right/60px 1px no-repeat;position:relative}
-.rule:after{content:"";position:absolute;left:70px;top:2px;width:9px;height:9px;background:var(--g);transform:rotate(45deg)}
-h2{font-size:1.7rem}h3{font-size:1.25rem;margin-top:22px}
-.name{font-size:2.5rem}.small{font-size:.92rem}
-#guest{background:#fff8e8;border:1px solid var(--g);border-radius:40px;display:inline-block;padding:6px 26px;margin-bottom:22px;overflow-wrap:anywhere;max-width:100%}
-.count{display:flex;justify-content:center;gap:10px;margin-top:12px}
-.count div{width:72px;border:1px solid var(--l);border-radius:36px 36px 8px 8px;padding:14px 0 8px}
-.count b{display:block;font-size:1.7rem;font-weight:400;color:var(--l)}
-ol{list-style:none;margin-top:18px;position:relative}
-ol:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dotted var(--g)}
-li{position:relative;background:#fffaf0;border:1px solid var(--g);border-radius:14px;padding:10px;margin-bottom:18px}
+main{max-width:480px;margin:0 auto;position:relative;background:var(--i);box-shadow:0 0 60px #000a}
+section{position:relative;padding:72px 28px;overflow:hidden;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+section.full{min-height:100vh;min-height:100svh}
+section>*{position:relative;z-index:1;max-width:100%}
+.light{background:radial-gradient(circle at 50% 30%,#fff 0,var(--i) 65%)}
+.dark{background:radial-gradient(circle at 50% 35%,var(--m),var(--d) 90%);color:var(--i)}
+.dark h2,.dark h3,.dark h1{color:var(--l)}
+h2{font-size:1.9rem}h3{font-size:1.3rem;margin-top:22px}.small{font-size:.92rem}
+.art{display:block;background:var(--m);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;margin:0 auto;flex:none}
+.dark .art{background:var(--l)}
+.mandala{position:absolute!important;z-index:0!important;left:50%;top:50%;width:640px;height:640px;max-width:none!important;margin:-320px 0 0 -320px;color:var(--g);opacity:.2;animation:spin 90s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arch{position:absolute!important;inset:16px;z-index:0!important;border:1.5px solid var(--g);border-radius:220px 220px 12px 12px;outline:1px solid var(--g);outline-offset:6px;pointer-events:none;max-width:none!important}
+/* reveal animations */
+.rv{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1),filter 1s}
+.rv.zoom{transform:scale(.6)}
+.rv.on{opacity:1;transform:none;filter:none}
+.shine{font-size:3rem;background:linear-gradient(100deg,var(--l) 30%,#fff 48%,var(--l) 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sh 4s linear infinite;padding:4px 0}
+@keyframes sh{to{background-position:-250% 0}}
+.beat{animation:beat 3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+#guest{background:#fff8e8;color:#5a1020;border:1px solid var(--g);border-radius:40px;padding:8px 28px;margin-bottom:26px;overflow-wrap:anywhere;box-shadow:0 0 30px #ffd97a66}
+.down{position:absolute!important;bottom:18px;font-size:1.6rem;color:var(--g);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(9px)}}
+/* scratch */
+.scratch{width:270px;height:150px;margin:18px auto;position:relative;border-radius:20px;border:2px solid var(--g);overflow:hidden;background:#fffaf0}
+.scratch div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none;transition:opacity .8s}
+/* procession */
+.road{width:100vw;max-width:480px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px dashed var(--g);padding:0 8px;margin:18px 0}
+.road .art{width:180px}
+/* timeline */
+ol{list-style:none;width:100%;position:relative;margin-top:26px;padding-left:66px;text-align:left}
+ol:before,ol>b{content:"";position:absolute;left:26px;top:0;bottom:0;width:2px;background:#8884}
+ol>b{background:var(--g);bottom:auto;height:0;box-shadow:0 0 8px var(--g)}
+li{position:relative;background:#fffdf7;border:1px solid var(--g);border-radius:18px 4px;padding:14px 16px;margin-bottom:28px;box-shadow:0 8px 22px #0001;opacity:0;transform:translateX(60px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+li.on{opacity:1;transform:none}
+li .ic{position:absolute;left:-66px;top:8px;width:54px;height:54px;border-radius:50%;background:var(--m);border:2px solid var(--l);display:flex;align-items:center;justify-content:center;color:var(--l)}
+.ic .art{width:40px;height:40px;background:var(--l)}
+.ic svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.flame{transform-origin:32px 38px;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.1) skewX(4deg)}}
 li .y{display:block;font-size:1.2rem}
-.btn{display:inline-block;background:linear-gradient(#f0d28c,#c9993f);color:var(--d);border:0;border-radius:40px;padding:11px 24px;margin:8px 4px;font:1.05rem YatraW,TiroW,serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px #0005}
-.pair{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
-.pair img{width:42%}
+.count{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.count div{width:74px;border:1px solid var(--l);border-radius:40px 40px 10px 10px;padding:18px 0 10px;background:#0003}
+.count b{display:block;font-size:1.9rem;font-weight:400;color:var(--l)}
+.btn{display:inline-block;background:linear-gradient(#ffe6a8,var(--g));color:#3d0712;border:0;border-radius:40px;padding:11px 24px;margin:8px 4px;font:1.05rem YatraW,TiroW,serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 16px #0005}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffdd8acc}100%{box-shadow:0 0 0 18px #ffdd8a00}}
 /* cover */
-#cover{position:fixed;inset:0;z-index:10;perspective:1400px;overflow:hidden}
-.door{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,#0000 0 22px,#0002 22px 24px),linear-gradient(135deg,#861e2e,#470a15);border:2px solid var(--g);box-shadow:inset 0 0 0 9px #470a15,inset 0 0 0 11px var(--g);transition:transform 1.7s cubic-bezier(.6,0,.3,1)}
+#cover{position:fixed;inset:0;z-index:10;perspective:1300px;overflow:hidden}
+.glow{position:absolute;inset:0;background:radial-gradient(circle,#fff6d0,#f0b84a 40%,var(--d) 75%);opacity:0;transition:opacity 1s}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,#0000 0 24px,#0002 24px 26px),linear-gradient(135deg,var(--m),var(--d));border:2px solid var(--g);box-shadow:inset 0 0 0 10px var(--d),inset 0 0 0 12px var(--g);transition:transform 2.2s cubic-bezier(.65,0,.3,1) .3s}
 .door.a{left:0;transform-origin:left}.door.b{right:0;transform-origin:right}
-.door i{position:absolute;top:50%;width:18px;height:18px;border:3px solid var(--l);border-radius:50%}
-.door.a i{right:18px}.door.b i{left:18px}
-.open .door.a{transform:rotateY(-105deg)}.open .door.b{transform:rotateY(105deg)}
-.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,370px);max-height:88vh;background:var(--i);border-radius:190px 190px 18px 18px;border:3px solid var(--g);outline:1px solid var(--g);outline-offset:6px;padding:26px 18px 16px;transition:opacity .5s}
-.seal .gn{height:min(16vh,120px)}.seal .vv{width:66%;margin:6px auto}
-.open .seal{opacity:0}
+.open .door.a{transform:rotateY(-108deg)}.open .door.b{transform:rotateY(108deg)}
+.open .glow{opacity:1}
+#cover.gone{opacity:0;transition:opacity .7s;pointer-events:none}
+.seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:min(86vw,370px);max-height:88vh;background:var(--i);border-radius:200px 200px 18px 18px;border:3px solid var(--g);outline:1px solid var(--g);outline-offset:7px;padding:28px 18px 18px;transition:opacity .5s,transform .7s;box-shadow:0 20px 60px #0008}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(1.25)}
 .toran{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
-.toran span{display:flex;flex-direction:column;align-items:center}
+.toran span{display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:sway 3s ease-in-out infinite alternate}
+.toran span:nth-child(odd){animation-delay:-1.5s}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 .toran u{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle,#ffd35a,#e8790c);margin-top:-3px}
 .toran s{width:11px;height:24px;background:#3f7a2e;border-radius:50% 0/60% 0;transform:rotate(45deg);margin-top:2px}
-#sound{position:fixed;right:14px;bottom:14px;z-index:9;width:48px;height:48px;border-radius:50%;border:2px solid var(--l);background:var(--m);color:var(--l);font-size:1.3rem;cursor:pointer;display:none}
-.petal{position:fixed;top:-20px;width:11px;height:15px;border-radius:60% 0;background:#f2971d;z-index:11;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(40px,108vh) rotate(540deg)}}
-.hid{opacity:0;transform:translateY(24px)}
-section>*{transition:opacity .9s,transform .9s}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+#sound{position:fixed;right:14px;bottom:14px;z-index:9;width:50px;height:50px;border-radius:50%;border:2px solid var(--l);background:var(--m);color:var(--l);font-size:1.3rem;cursor:pointer;display:none}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.petal{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,li{opacity:1;transform:none;filter:none}}
+html[data-theme=lavender]{--m:#6d3566;--d:#4a2750;--i:#fbf4f8;--g:#bd9046;--l:#f3d9a4;--c:#c4588a}
+html[data-theme=lavender] body{background:#4a2750}
+.satin,html[data-theme=lavender] .dark,html[data-theme=lavender] .light{background:linear-gradient(105deg,#0000 0 18%,#fff6 30%,#0000 45% 62%,#fff5 74%,#0000 88%),linear-gradient(#d3bde6,#c6abdd 60%,#d8bfe2);color:#5a2a55}
+html[data-theme=lavender] .light{background:radial-gradient(circle at 50% 40%,#fffafc,#eee0f2 75%,#dccaec)}
+html[data-theme=lavender] .dark :is(h1,h2,h3),html[data-theme=lavender] .dark b{color:#6d2e66}
+html[data-theme=lavender] .dark .art{background:#6d3566}
+html[data-theme=lavender] .shine{background-image:linear-gradient(100deg,#7a2f6c 30%,#c8679b 48%,#7a2f6c 66%)}
+html[data-theme=lavender] .count div{background:#fff8;border-color:#bd9046}
+html[data-theme=lavender] .mandala{color:#fff;opacity:.6}
+.fl{position:absolute!important;width:150px;max-width:42%!important;z-index:0!important;pointer-events:none}
+.fl svg,.pk svg,.rb svg{display:block;width:100%;height:auto;overflow:visible}
+.fl.tl{left:-6px;top:-6px}.fl.tr{right:-6px;top:-6px;transform:scaleX(-1)}
+.sway{animation:none}
+/* cover */
+.door{border:0;box-shadow:none;width:58%;transition:transform 2.4s cubic-bezier(.6,0,.3,1) .9s,border-radius 2.4s .9s;background:linear-gradient(90deg,#0000,#fff5 30%,#4a1d5a22 55%,#fff4 80%,#0000),linear-gradient(#cfb6e4,#bda0d8 55%,#cbb0de)}
+.door.a{clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}.door.b{clip-path:polygon(0 0,100% 0,100% 100%,12% 100%)}
+.open .door.a{transform:translateX(-104%) skewX(9deg)}.open .door.b{transform:translateX(104%) skewX(-9deg)}
+.cv{position:absolute;inset:0;max-width:480px;margin:auto;transition:opacity .7s .8s}
+.open .cv{opacity:0}
+.cv .top{position:absolute;top:6vh;left:0;right:0;color:#6d2e66}
+.cv .top h1{font-size:min(2.7rem,5.6vh);line-height:1.4}
+html:not([data-theme=lavender]) .door{background:repeating-linear-gradient(90deg,#0000 0 40px,#0002 60px,#0000 80px),linear-gradient(var(--m),var(--d))}html:not([data-theme=lavender]) .cv .top{color:var(--l)}
+@media(max-height:700px){.rb{width:150px!important;top:46%!important}}
+.pk{position:absolute;bottom:0;width:42%;max-width:200px}.pk.l{left:0}.pk.r{right:0;transform:scaleX(-1)}
+.rb{position:absolute;left:50%;top:44%;width:min(62vw,240px);transform:translateX(-50%);cursor:pointer;background:none;border:0}
+.rb .tail,.rb .bow{transition:transform 1s ease-in,opacity 1s;transform-origin:100px 62px}
+.open .rb .tl{transform:translate(-30px,190px) rotate(35deg);opacity:0}.open .rb .tr{transform:translate(30px,190px) rotate(-35deg);opacity:0}.open .rb .bow{transform:scale(.1) translateY(300px);opacity:0}
+#openBtn{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);white-space:nowrap;z-index:2}
+/* veil with Ganesh */
+#veil{position:fixed;inset:0;z-index:9;background:repeating-linear-gradient(90deg,#fff0 0 34px,#c9a9cf30 52px,#fff0 72px),linear-gradient(#fffdfb,#f6e9ee);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#8a5a3a;transition:transform 1.8s cubic-bezier(.7,0,.25,1),border-radius 1.8s}
+#veil.up{transform:translateY(-108%);border-radius:0 0 50% 50%}
+.idol{width:220px;opacity:0;transform:scale(.8);transition:opacity 1.2s .7s,transform 1.6s .7s}
+.open~#veil .idol,.open~#veil h2{opacity:1;transform:none}
+.idol .halo{width:170px;height:170px;margin:0 auto -20px;border-radius:50%;background:radial-gradient(circle,#fff6cf,#f6d58a 55%,#f6d58a00 72%);display:flex;align-items:center;justify-content:center}
+.idol .halo i{display:block;width:112px;height:138px;background:linear-gradient(#a9671b,#e8b64c,#c4532f);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat}
+#veil h2{opacity:0;transition:opacity 1s 1.4s;margin-top:14px}
+/* hero */
+#hero{padding:0;height:100vh;height:100svh;min-height:620px;justify-content:flex-start;color:#6d2e66}
+#hero>.bg{position:absolute;inset:0;z-index:0;max-width:none}#hero .bg svg{width:100%;height:100%;display:block}
+#hero .names{padding-top:3vh;text-shadow:0 0 14px #fff,0 0 6px #fff}
+#hero h1{font-size:min(2.6rem,5.2vh);line-height:1.25;color:#6d2e66}#hero .names p{line-height:1.5;font-size:.95rem}#hero h1 span+br+span{line-height:1.2}
+.sun{animation:beat 5s ease-in-out infinite;transform-origin:84px 380px}
+.scroll{position:absolute!important;bottom:16px;background:#fffc;border-radius:30px;padding:2px 20px;animation:bob 1.6s infinite}
+/* invitation card behind doors */
+.gate{width:100%;position:relative;perspective:1200px;margin-top:14px}
+.paper{background:#fffaf7;border:1px solid #bd9046;outline:1px solid #bd9046;outline-offset:-9px;padding:28px 18px;color:#5a2a55;box-shadow:0 14px 34px #4a1d5a33}
+.paper h1{font-size:2.1rem;color:#7a2f6c}
+.shut{position:absolute!important;top:0;bottom:0;width:50%;z-index:2!important;background:linear-gradient(135deg,#d9c2ea,#bb9cd6);border:3px solid #bd9046;box-shadow:inset 0 0 0 7px #cdb2e1,inset 0 0 0 9px #e3c57f;transition:transform 2s cubic-bezier(.6,0,.3,1) .4s,opacity .6s 2s}
+.shut.a{left:0;transform-origin:left}.shut.b{right:0;transform-origin:right}
+.gate.on .shut{opacity:0;pointer-events:none}.gate.on .shut.a{transform:rotateY(-105deg)}.gate.on .shut.b{transform:rotateY(105deg)}
+.hoop{width:100%;max-width:340px}.hoop svg{width:100%;height:auto;font-family:TiroW,serif}
+.heart{stroke-dasharray:140;stroke-dashoffset:140;fill-opacity:0}
+.hoop.on .heart{animation:draw 1.6s 1s forwards}
+@keyframes draw{to{stroke-dashoffset:0;fill-opacity:1}}
+.photos img{display:block;width:100%;max-width:330px;margin:0 auto 18px;border:8px solid #fff;box-shadow:0 10px 26px #0003}
+@media(prefers-reduced-motion:reduce){.heart{stroke-dashoffset:0;fill-opacity:1}.idol,#veil h2{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
 <div id="cover">
-  <div class="door a"><i></i></div><div class="door b"><i></i></div>
-  <div class="seal">
-    <img class="gn" data-art="ganesh_m" alt="श्री गणेश">
-    <p class="y" data-t="familyTitle"></p>
-    <img class="vv" data-art="vivah_m" alt="शुभ विवाह">
-    <p class="guestline small" hidden></p>
-    <button class="btn" id="openBtn">निमंत्रण खोलें</button>
+  <div class="door a"></div><div class="door b"></div>
+  <div class="cv">
+    <div class="fl tl" data-scene="cluster"></div><div class="fl tr" data-scene="cluster"></div>
+    <div class="pk l" data-scene="peacock"></div><div class="pk r" data-scene="peacock"></div>
+    <div class="top"><p class="y">शुभ विवाह</p><h1 class="y"><span data-t="groom"></span><br>संग<br><span data-t="bride"></span></h1><p><span data-t="dateText"></span></p><p class="guestline y" hidden></p></div>
+    <div class="rb" data-scene="ribbon"></div>
+    <button class="btn pulse" id="openBtn">निमंत्रण खोलें</button>
   </div>
-  <div class="toran"></div>
+</div>
+<div id="veil">
+  <div class="idol"><div class="halo"><i data-art="ganesh" id="idolArt"></i></div><div data-scene="lotus"></div></div>
+  <h2 data-t="mantra"></h2>
 </div>
 <main>
-  <section class="frame">
-    <img data-art="kalash_m" style="width:74px" alt="कलश">
-    <h2 data-t="mantra"></h2>
-    <p data-t="verse1"></p><p data-t="verse2"></p>
+  <section id="hero">
+    <div class="bg" data-scene="hero"></div>
+    <div class="names"><p class="rv" data-t="mantra"></p><h1 class="rv y"><span data-t="groom"></span><br><span style="font-size:1.4rem">संग</span><br><span data-t="bride"></span></h1><p class="rv"><span data-t="dateText"></span> • <span data-t="city"></span></p></div>
+    <div class="scroll">नीचे देखें ⌄</div>
   </section>
   <section class="dark">
-    <div id="guest" hidden style="color:#701624"><span class="small">सेवा में,</span><br><span class="y" id="guestName"></span></div>
-    <p data-t="greeting"></p><p data-t="blessing"></p>
-    <h1 class="name" data-t="groom" style="color:var(--l);margin-top:18px"></h1>
-    <p class="small" data-t="groomGrand"></p><p class="small" data-t="groomParents"></p>
-    <p style="margin:14px 0 8px">संग</p>
-    <img data-art="haath_g" style="width:150px" alt="">
-    <h1 class="name" data-t="bride" style="color:var(--l)"></h1>
-    <p class="small" data-t="brideGrand"></p><p class="small" data-t="brideParents"></p>
-    <div class="rule"></div>
-    <p id="message"></p>
+    <div class="fl tl" data-scene="cluster"></div><div class="fl tr" data-scene="cluster"></div>
+    <h2 class="rv" style="margin-top:40px">हमारा निमंत्रण</h2>
+    <div class="gate rv">
+      <div class="shut a"></div><div class="shut b"></div>
+      <div class="paper">
+        <i class="art" data-art="ganesh" style="width:60px;height:74px"></i>
+        <h3 data-t="mantra" style="margin-top:6px"></h3><p class="small" data-t="verse1"></p><p class="small" data-t="verse2"></p>
+        <div id="guest" hidden style="margin:14px 0"><span class="small">सेवा में,</span><br><span class="y" id="guestName"></span></div>
+        <p id="note" hidden style="margin:12px 0;font-style:italic;white-space:pre-line;overflow-wrap:anywhere"></p>
+        <p data-t="greeting" style="margin-top:12px"></p><p data-t="blessing"></p>
+        <h1 data-t="groom"></h1><p class="small" data-t="groomGrand"></p><p class="small" data-t="groomParents"></p>
+        <p>संग</p>
+        <h1 data-t="bride"></h1><p class="small" data-t="brideGrand"></p><p class="small" data-t="brideParents"></p>
+        <p id="message" style="margin-top:16px"></p>
+      </div>
+    </div>
   </section>
-  <section class="frame">
-    <div class="pair"><img data-art="ghoda_m" alt=""><img data-art="doli_m" alt=""></div>
-    <h2 data-t="dateText" style="margin-top:18px"></h2>
-    <p data-t="tithi"></p>
+  <section class="light full">
+    <div class="fl tl" data-scene="cluster"></div><div class="fl tr" data-scene="cluster"></div>
+    <p class="rv small" style="margin-top:50px" data-t="dayLine"></p>
+    <h2 class="rv">शुभ तिथि</h2>
+    <div class="rv hoop" id="hoop"></div>
+    <h3 class="rv" data-t="dateText" style="margin:0"></h3><p class="rv" data-t="tithi"></p>
+  </section>
+  <section class="light">
+    <div class="road"><i class="art" id="horse" data-art="ghoda" style="height:145px"></i><i class="art" id="doli" data-art="doli" style="height:135px"></i></div>
+  </section>
+<section class="dark">
+    <h2 class="rv" id="countTitle">शुभ घड़ी में शेष</h2>
+    <div class="count rv"><div><b id="cd">0</b>दिन</div><div><b id="ch">0</b>घंटे</div><div><b id="cm">0</b>मिनट</div><div><b id="cs">0</b>सेकंड</div></div>
+  </section>
+  <section class="light">
+    <h2 class="rv" id="progTitle"></h2>
+    <ol id="events"><b></b></ol>
+  </section>
+  <section class="light full">
+    <div class="arch"></div>
+    <div class="rv" style="display:flex;gap:30px"><i class="art beat" data-art="shehnaiL" style="width:100px;height:118px"></i><i class="art beat" data-art="shehnaiR" style="width:100px;height:118px"></i></div>
+    <h2 class="rv">विवाह स्थल</h2>
+    <h3 class="rv" data-t="venueName" style="margin-top:4px"></h3>
+    <p class="rv" data-t="venueAddress"></p>
+    <div class="rv"><a class="btn" id="map" target="_blank" rel="noopener">रास्ता देखें</a><a class="btn" id="cal" target="_blank" rel="noopener">कैलेंडर में जोड़ें</a></div>
+    <div class="rv allonly"><h3>बारात</h3><p data-t="baraat"></p></div>
   </section>
   <section class="dark">
-    <h2 id="countTitle">शुभ घड़ी में शेष</h2>
-    <div class="count"><div><b id="cd">0</b>दिन</div><div><b id="ch">0</b>घंटे</div><div><b id="cm">0</b>मिनट</div></div>
+    <h3 class="rv">ननिहाल पक्ष</h3><p class="rv" data-t="nanihal"></p>
+    <h3 class="rv">विनीत</h3><p class="rv" data-t="vineet"></p>
+    <h3 class="rv">स्नेहप्रार्थी</h3><p class="rv" data-t="snehprarthi"></p>
   </section>
-  <section>
-    <h2 id="progTitle"></h2><div class="rule"></div>
-    <ol id="events"></ol>
-  </section>
-  <section class="frame">
-    <div class="pair" style="justify-content:center"><img data-art="shehnaiL_m" style="width:32%" alt=""><img data-art="shehnaiR_m" style="width:32%" alt=""></div>
-    <h2>विवाह स्थल</h2>
-    <h3 data-t="venueName" style="margin-top:4px"></h3>
-    <p data-t="venueAddress"></p>
-    <a class="btn" id="map" target="_blank" rel="noopener">रास्ता देखें</a>
-    <a class="btn" id="cal" target="_blank" rel="noopener">कैलेंडर में जोड़ें</a>
-    <div class="allonly"><h3>बारात</h3><p data-t="baraat"></p></div>
-  </section>
-  <section class="dark">
-    <h3 style="margin-top:0">ननिहाल पक्ष</h3><p data-t="nanihal"></p>
-    <h3>विनीत</h3><p data-t="vineet"></p>
-    <h3>स्नेहप्रार्थी</h3><p data-t="snehprarthi"></p>
-    <div class="rule"></div>
-    <h3 style="margin-top:0">प्रेषक</h3>
-    <p class="y" data-t="senderName"></p><p class="small" data-t="senderAddress"></p>
-    <div id="phones"></div>
-    <img data-art="ganesh_g" style="width:70px;margin-top:22px" alt="">
-    <p style="height:40px"></p>
+  <section class="light photos" id="photos" hidden></section>
+  <section class="dark full">
+    <div class="mandala"></div>
+    <i class="art rv zoom beat" data-art="ganesh" style="width:100px;height:124px"></i>
+    <h2 class="rv">आपकी प्रतीक्षा में</h2>
+    <h3 class="rv">प्रेषक</h3>
+    <p class="rv y" data-t="senderName"></p><p class="rv small" data-t="senderAddress"></p>
+    <div class="rv" id="phones"></div>
   </section>
 </main>
+<canvas id="sky"></canvas>
 <button id="sound" aria-label="संगीत चालू या बंद">♫</button>
-<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="music" loop preload="auto"></audio>
 <script src="art.js"></script>
+<script src="scene.js"></script>
 <script src="content.js"></script>
 <script>
 (function(){
-var W=window.WEDDING,$=function(i){return document.getElementById(i)};
-if(!W||!window.ART){document.body.className='';document.body.innerHTML='<p style="color:#fff;padding:40px">निमंत्रण लोड नहीं हो सका। कृपया पेज दोबारा खोलें।<br><small>(Owner: check content.js for a missing quote or comma.)</small></p>';return}
-/* guest details travel inside the link */
+var $=function(i){return document.getElementById(i)},all$=function(s){return document.querySelectorAll(s)};
+var W=window.WEDDING,draft=null;
+/* studio preview uses unpublished settings from this browser */
+if(/[?&]preview=1/.test(location.search)){try{draft=JSON.parse(localStorage.getItem('studio-draft'));if(draft)W=draft.cfg}catch(e){}}
+if(!W||!window.ART||!window.SCENE){document.body.className='';document.body.innerHTML='<p style="color:#fff;padding:40px">निमंत्रण लोड नहीं हो सका। कृपया पेज दोबारा खोलें।<br><small>(Owner: check content.js for a missing quote or comma.)</small></p>';return}
+document.documentElement.dataset.theme=W.theme||'lavender';
 var g={n:'',v:'r'};
-try{var p=location.hash.match(/i=([\w-]+)/);if(p){var b=atob(p[1].replace(/-/g,'+').replace(/_/g,'/'));g=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,function(c){return c.charCodeAt(0)})))}}catch(e){}
-var all=g.v==='a';
-document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=W[e.dataset.t]||''});
-document.querySelectorAll('[data-art]').forEach(function(e){e.src=ART[e.dataset.art]});
+if(draft){g={n:draft.n,v:draft.v,l:draft.l,m:draft.m}}
+else try{var p=location.hash.match(/i=([\w-]+)/);if(p){var b=atob(p[1].replace(/-/g,'+').replace(/_/g,'/'));g=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,function(c){return c.charCodeAt(0)})))}}catch(e){}
+var all=g.v==='a',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var HI=W.events,en=g.l==='e'&&!!W.en;
+if(en){W=Object.assign({},W,W.en);document.documentElement.lang='en';document.title='Wedding Invitation — Shubham & Shruti';
+ var TR={'शुभ विवाह':'The wedding of','संग':'&','निमंत्रण खोलें':'Open invitation','• हैदराबाद':'• Hyderabad','नीचे देखें ⌄':'Scroll down ⌄','हमारा निमंत्रण':'Our invitation','सेवा में,':'Dear','हैदराबाद में शुभ सोमवार':'A Monday in Hyderabad','शुभ तिथि':'Save the date','शुभ घड़ी में शेष':'Counting down','दिन':'Days','घंटे':'Hours','मिनट':'Mins','सेकंड':'Secs','विवाह स्थल':'Venue','रास्ता देखें':'Get directions','कैलेंडर में जोड़ें':'Add to calendar','बारात':'Baraat','ननिहाल पक्ष':'Maternal family','विनीत':'With regards','स्नेहप्रार्थी':'Awaiting your presence','आपकी प्रतीक्षा में':'We look forward to seeing you','प्रेषक':'With love from'};
+ var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nd;while(nd=walk.nextNode()){if(nd.parentNode.tagName==='SCRIPT')continue;var key=nd.nodeValue.trim();if(TR[key])nd.nodeValue=nd.nodeValue.replace(key,TR[key])}}
+if(en&&g.n){document.querySelector('.paper [data-t="greeting"]').hidden=true}
+if(g.m){$('note').hidden=false;$('note').textContent=g.m}
+all$('[data-scene]').forEach(function(e){e.innerHTML=SCENE[e.dataset.scene]()});
+var dm=String(W.startAll).match(/(\d+)-(\d+)-(\d+)/);$('hoop').innerHTML=SCENE.hoop({y:+dm[1],m:dm[2]-1,d:+dm[3]},en);
+all$('[data-t]').forEach(function(e){e.textContent=W[e.dataset.t]||''});
+all$('[data-art]').forEach(function(e){e.style.setProperty('--src','url('+ART[e.dataset.art+'_m']+')')});
 if(g.n){$('guest').hidden=false;$('guestName').textContent=g.n;var c=document.querySelector('.guestline');c.hidden=false;c.textContent=g.n}
 $('message').textContent=all?W.messageAll:W.messageReception;
-$('progTitle').textContent=all?'वैवाहिक कार्यक्रम':'स्वागत समारोह';
-(all?W.events:[W.reception]).forEach(function(ev){var li=document.createElement('li'),a=document.createElement('span'),t=document.createElement('span');a.className='y';a.textContent=ev[0];t.textContent=ev[1];li.append(a,t);$('events').appendChild(li)});
-document.querySelectorAll('.allonly').forEach(function(e){e.hidden=!all});
+$('progTitle').textContent=en?(all?'Wedding programme':'Reception'):(all?'वैवाहिक कार्यक्रम':'स्वागत समारोह');
+/* icons */
+function svg(d){return '<svg viewBox="0 0 64 64">'+d+'</svg>'}
+var icons={'विनायक':'ganesh','निकासी':'ghoda','विवाह':'haath',
+ 'तिलक':svg('<ellipse cx="32" cy="44" rx="26" ry="11"/><path d="M32 8c7 9 7 17 0 21-7-4-7-12 0-21z"/><circle cx="17" cy="42" r="3"/><circle cx="47" cy="42" r="3"/>'),
+ 'मायरा':svg('<path d="M10 28h44v28H10zM6 18h52v10H6zM32 18v38M32 18c-18 2-16-18 0 0 16-18 18 2 0 0"/>'),
+ 'स्वागत':svg('<circle cx="32" cy="34" r="24"/><circle cx="23" cy="29" r="6"/><circle cx="41" cy="29" r="6"/><circle cx="32" cy="44" r="7"/>'),
+ 'पाणिग्रहण':svg('<path class="flame" d="M32 6c14 14 14 24 8 32H24c-6-9-4-16 3-22 0 6 2 8 5 9 3-6 2-12 0-19z"/><path d="M10 40h44l-7 16H17z"/>')};
+(all?W.events:[W.reception]).forEach(function(ev){var li=document.createElement('li'),ic=document.createElement('span'),a=document.createElement('span'),t=document.createElement('span');
+ ic.className='ic';var hi=(en&&all)?HI:null,label=hi&&hi[$('events').children.length-1]?hi[$('events').children.length-1][0]:(en?'स्वागत':ev[0]);var key=Object.keys(icons).filter(function(k){return label.indexOf(k)>-1})[0],v=icons[key]||'kalash';
+ if(v[0]==='<')ic.innerHTML=v;else{var i=document.createElement('i');i.className='art';i.style.setProperty('--src','url('+ART[v+'_m']+')');ic.appendChild(i)}
+ a.className='y';a.textContent=ev[0];t.textContent=ev[1];li.append(ic,a,t);$('events').appendChild(li)});
+all$('.allonly').forEach(function(e){e.hidden=!all});
 W.phones.forEach(function(n){var a=document.createElement('a');a.className='btn';a.href='tel:+91'+n;a.textContent='📞 '+n;$('phones').appendChild(a)});
 $('map').href=W.mapLink;
 var start=new Date(all?W.startAll:W.startReception);
 function z(d){return d.toISOString().replace(/[-:]|\.\d{3}/g,'')}
-$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('शुभम् संग श्रुति — शुभ विवाह')+'&dates='+z(start)+'/'+z(new Date('2027-01-25T23:59:00+05:30'))+'&location='+encodeURIComponent(W.venueName+', '+W.venueAddress);
-function tick(){var s=Math.max(0,start-Date.now());$('cd').textContent=Math.floor(s/864e5);$('ch').textContent=Math.floor(s/36e5)%24;$('cm').textContent=Math.floor(s/6e4)%60;if(!s)$('countTitle').textContent='शुभ घड़ी आ गई'}
-tick();setInterval(tick,20000);
-var t=document.querySelector('.toran');for(var i=0;i<17;i++){var s=document.createElement('span');s.innerHTML='<u></u>'.repeat(i%2?3:6)+'<s></s>';t.appendChild(s)}
+$('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(en?'Wedding of '+W.groom+' & '+W.bride:W.groom+' संग '+W.bride+' — शुभ विवाह')+'&dates='+z(start)+'/'+z(new Date(start.getTime()+3*36e5))+'&location='+encodeURIComponent(W.venueName+', '+W.venueAddress);
+function tick(){var s=Math.max(0,start-Date.now());$('cd').textContent=Math.floor(s/864e5);$('ch').textContent=Math.floor(s/36e5)%24;$('cm').textContent=Math.floor(s/6e4)%60;$('cs').textContent=Math.floor(s/1e3)%60;if(!s)$('countTitle').textContent=en?'The day is here':'शुभ घड़ी आ गई'}
+tick();setInterval(tick,1000);
+/* optional own pictures: ganesh.png, couple.jpg, photo1.jpg, photo2.jpg, photo3.jpg */
+function tryImg(src,ok){var i=new Image();i.onload=function(){ok(i)};i.src=src}
+if(W.pictures){tryImg('couple.jpg',function(i){i.style.cssText='width:100%;height:100%;object-fit:cover;object-position:bottom';var b=document.querySelector('#hero .bg');b.innerHTML='';b.appendChild(i)});
+ tryImg('ganesh.png',function(i){i.style.cssText='width:100%;height:100%;object-fit:contain';var a=$('idolArt');var d=document.createElement('div');d.style.cssText='width:150px;height:160px';d.appendChild(i);a.replaceWith(d)});
+ [1,2,3].forEach(function(n){tryImg('photo'+n+'.jpg',function(i){i.alt='';$('photos').hidden=false;$('photos').appendChild(i)})})}
+/* decoration */
+var petal='';for(var k=0;k<24;k++)petal+='<g transform="rotate('+k*15+' 100 100)"><path d="M100 8Q112 30 100 52Q88 30 100 8M100 56v12"/><circle cx="100" cy="74" r="3"/></g>';
+all$('.mandala').forEach(function(m){m.innerHTML='<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".6">'+petal+'<circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="46"/></svg>'});
+/* petals and fireworks */
+var cv=$('sky'),x=cv.getContext('2d'),P=[],running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function add(px,py,vx,vy,gr,life,col,r){P.push({x:px,y:py,vx:vx,vy:vy,g:gr,l:life,c:col,r:r,a:Math.random()*6})}
+function burst(n){if(calm)return;var cx=cv.width/2,cy=cv.height*.45;for(var i=0;i<n;i++){var a=Math.random()*6.28,s=2+Math.random()*7;add(cx,cy,Math.cos(a)*s,Math.sin(a)*s-3,.12,90+Math.random()*60,(W.theme==='lavender'?['#e9a9c0','#c98bb4','#fff1f5','#e8c77e']:['#ffd35a','#f2971d','#e0405c','#fff1c4'])[i%4],3+Math.random()*4)}loop()}
+function loop(){if(running)return;running=true;requestAnimationFrame(frame)}
+function frame(){x.clearRect(0,0,cv.width,cv.height);
+ P=P.filter(function(p){p.x+=p.vx+Math.sin(p.a+=.04)*.6;p.y+=p.vy;p.vy+=p.g;p.vx*=.98;p.l--;x.globalAlpha=Math.min(1,p.l/40);x.fillStyle=p.c;x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.6,p.a,0,6.29);x.fill();return p.l>0&&p.y<cv.height+20});
+ if(P.length)requestAnimationFrame(frame);else running=false}
+var rain;function startRain(){if(calm||W.petals===false||rain)return;rain=setInterval(function(){if(!document.hidden){add(Math.random()*cv.width,-10,0,1+Math.random(),0,600,W.theme==='lavender'?(Math.random()<.6?'#d987ad':'#b98ccc'):(Math.random()<.6?'#f2971d':'#d8425c'),5+Math.random()*3);loop()}},450)}
+/* scroll effects */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+function watch(){all$('.rv,li').forEach(function(e,i){e.style.transitionDelay=e.tagName==='LI'?'0s':(Array.prototype.indexOf.call(e.parentNode.children,e)%8)*.12+'s';io.observe(e)})}
+var line=document.querySelector('ol>b'),road=document.querySelector('.road');
+function scroll(){var h=innerHeight,o=$('events').getBoundingClientRect();line.style.height=Math.max(0,Math.min(o.height,h*.65-o.top))+'px';
+ if(!calm){var r=road.getBoundingClientRect(),f=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));$('horse').style.transform='translateX('+(-120*(1-f))+'%)';$('doli').style.transform='translateX('+(120*(1-f))+'%)'}}
+addEventListener('scroll',scroll,{passive:true});scroll();
+/* music and opening */
 var m=$('music'),sb=$('sound'),wanted=true;
+m.src=(draft&&draft.musicUrl)||W.music||'music.mp3';
+m.onerror=function(){if(m.getAttribute('src')!=='music.mp3'){m.src='music.mp3';if(!$('cover')&&wanted)play()}};
 function play(){var r=m.play();if(r)r.then(function(){sb.textContent='♫'}).catch(function(){sb.textContent='▶'})}
 sb.onclick=function(){if(m.paused){wanted=true;play()}else{wanted=false;m.pause();sb.textContent='🔇'}};
 document.addEventListener('visibilitychange',function(){if($('cover'))return;if(document.hidden)m.pause();else if(wanted)play()});
-$('openBtn').onclick=function(){
-  this.disabled=true;m.volume=.8;play();sb.style.display='block';
-  $('cover').classList.add('open');
-  for(var i=0;i<28;i++){var q=document.createElement('div');q.className='petal';q.style.left=Math.random()*100+'vw';q.style.animationDuration=3+Math.random()*3+'s';q.style.animationDelay=Math.random()*1.5+'s';if(i%3==0)q.style.background='#c4243c';document.body.appendChild(q);setTimeout(function(e){e.remove()},8000,q)}
-  setTimeout(function(){$('cover').remove();document.body.classList.remove('locked');scrollTo(0,0)},1800);
-};
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('hid');io.unobserve(e.target)}})});
-document.querySelectorAll('section>*').forEach(function(e){e.classList.add('hid');io.observe(e)})}
+function open(){
+  if($('openBtn').disabled)return;$('openBtn').disabled=true;m.volume=.8;play();sb.style.display='block';
+  var c=$('cover'),v=$('veil');c.classList.add('open');
+  setTimeout(function(){burst(120)},1800);
+  setTimeout(function(){c.remove();v.classList.add('open-done');document.querySelector('.idol').style.cssText='opacity:1;transform:none';v.querySelector('h2').style.opacity=1},3400);
+  setTimeout(function(){v.classList.add('up');document.body.classList.remove('locked');scrollTo(0,0);watch();startRain()},5400);
+  setTimeout(function(){v.remove()},7400);
+}
+$('openBtn').onclick=open;document.querySelector('.rb').onclick=open;
 })();
 </script>
 </body>

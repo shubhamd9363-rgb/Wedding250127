@@ -23,6 +23,7 @@ button.main{background:#701624;color:#fff}
 </style>
 </head>
 <body>
+<p><a href="studio.html">← Studio</a></p>
 <h1>Send invitations</h1>
 <div class="card">
   <label for="name">Guest name (as it should appear)</label>
@@ -30,6 +31,10 @@ button.main{background:#701624;color:#fff}
   <label for="phone">WhatsApp number</label>
   <input type="tel" id="phone" placeholder="10-digit number, or +country code">
   <div id="more" hidden>
+    <label for="lang">Language</label>
+    <select id="lang" style="width:100%;padding:11px;font:inherit"><option value="h">Hindi (family and relatives)</option><option value="e">English (colleagues)</option></select>
+    <label for="note">Personal note (optional)</label>
+    <textarea id="note" rows="2" maxlength="200" placeholder="A line just for this guest"></textarea>
     <label>Invite for</label>
     <div class="choice">
       <label><input type="radio" name="v" value="a"> All functions</label>
@@ -55,7 +60,7 @@ button.main{background:#701624;color:#fff}
 </div>
 <details class="card">
   <summary><b>Add many guests at once</b></summary>
-  <p>Paste from your guest sheet: name, number, then <b>all</b> or <b>reception</b>. One guest per line.</p>
+  <p>Paste from your guest sheet: name, number, then <b>all</b> or <b>reception</b>, then <b>english</b> if needed. One guest per line.</p>
   <textarea id="bulk" rows="5"></textarea>
   <button id="addBulk">Add to sheet</button>
   <div class="err" id="bulkErr"></div>
@@ -75,14 +80,15 @@ function number(s){var t=String(s).trim(),plus=t[0]==='+',d=t.replace(/[\s()+-]/
   if(d.length===11&&d[0]==='0')d=d.slice(1);
   if(d.length===10&&!plus)d='91'+d;
   return /^91[6-9]\d{9}$/.test(d)?d:null}
-function link(name,v){var b=new TextEncoder().encode(JSON.stringify({n:name,v:v})),s='';b.forEach(function(c){s+=String.fromCharCode(c)});
+function link(name,v,l,m){var b=new TextEncoder().encode(JSON.stringify({n:name,v:v,l:l||'h',m:m||''})),s='';b.forEach(function(c){s+=String.fromCharCode(c)});
   return new URL('index.html',location.href.split('#')[0]).href+'#i='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function version(){var r=document.querySelector('[name=v]:checked');return r?r.value:''}
 $('name').oninput=function(){$('more').hidden=!this.value.trim()};
-$('preview').onclick=function(){if(!version())return say('Choose All functions or Reception only.');say('');open(link($('name').value.trim(),version()),'_blank')};
+$('preview').onclick=function(){if(!version())return say('Choose All functions or Reception only.');say('');open(link($('name').value.trim(),version(),$('lang').value,$('note').value.trim()),'_blank')};
 function send(row){
   if(location.protocol==='file:')return say('Publish the website first. A link from a file on your device will not open for guests.');
-  var msg=(row.v==='a'?W.whatsappAll:W.whatsappReception).split('{name}').join(row.n).split('{link}').join(link(row.n,row.v));
+  var src=row.l==='e'&&W.en?W.en:W;
+  var msg=(row.v==='a'?src.whatsappAll:src.whatsappReception).split('{name}').join(row.n).split('{link}').join(link(row.n,row.v,row.l,row.m));
   row.s='Check';row.r='Opened WhatsApp, not yet confirmed';row.t=new Date().toLocaleString('en-IN');save();ask(row);
   var u='https://wa.me/'+row.p+'?text='+encodeURIComponent(msg),a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function ask(row){current=row;$('confirm').hidden=false;$('ask').textContent='Did the message to '+row.n+' go?'}
@@ -95,8 +101,8 @@ $('send').onclick=function(){
   if(old&&old.s==='Sent'&&!confirm('This number already got an invite ('+old.n+'). Send again?'))return;
   say('');
   log=log.filter(function(x){return x!==old&&!(x.n===n&&x.r==='Invalid phone number')});
-  var row={n:n,p:p,v:v};log.unshift(row);send(row);
-  $('name').value='';$('phone').value='';$('more').hidden=true;document.querySelectorAll('[name=v]').forEach(function(r){r.checked=false})};
+  var row={n:n,p:p,v:v,l:$('lang').value,m:$('note').value.trim()};log.unshift(row);send(row);
+  $('name').value='';$('note').value='';$('phone').value='';$('more').hidden=true;document.querySelectorAll('[name=v]').forEach(function(r){r.checked=false})};
 document.querySelectorAll('#confirm button').forEach(function(b){b.onclick=function(){
   if(!current)return;var r=b.dataset.r;
   if(b.dataset.s==='Failed'&&!r){r=prompt('Why was it not sent?');if(r===null)return;r=r||'Not sent'}
@@ -108,7 +114,7 @@ function draw(){
   $('sum').textContent=log.length+' guests · '+(c.Sent||0)+' sent · '+(c.Failed||0)+' not sent · '+(c.Check||0)+' to confirm · '+(c.Pending||0)+' pending';
   log.forEach(function(x){
     var d=document.createElement('div');d.className='row';
-    var h=document.createElement('div');h.textContent=x.n+' · +'+x.p.replace(/^\+/,'')+' · '+(x.v==='a'?'All functions':'Reception')+' ';
+    var h=document.createElement('div');h.textContent=x.n+' · +'+x.p.replace(/^\+/,'')+' · '+(x.v==='a'?'All functions':'Reception')+' · '+(x.l==='e'?'English':'Hindi')+' ';
     var t=document.createElement('span');t.className='tag '+x.s;t.textContent=x.s==='Check'?'To confirm':x.s==='Failed'?'Not sent':x.s;h.appendChild(t);
     var s=document.createElement('small');s.textContent=[x.r,x.t].filter(Boolean).join(' · ');
     d.append(h,s,document.createElement('br'));
@@ -124,11 +130,11 @@ $('addBulk').onclick=function(){
     var c=line.split(line.indexOf('\t')>-1?'\t':',').map(function(s){return s.trim()}),p=number(c[1]||''),w=(c[2]||'').toLowerCase(),v=w.indexOf('all')===0?'a':w.indexOf('rec')===0?'r':'';
     if(!c[0]||!p||!v){bad.push((!c[0]?'Name missing':!p?'Bad number':'Write all or reception')+': '+line);keep.push(line)}
     else if(log.some(function(x){return x.p===p})){bad.push('Already in sheet: '+line)}
-    else log.push({n:c[0],p:p,v:v,s:'Pending',r:'',t:''})});
+    else log.push({n:c[0],p:p,v:v,l:/^eng/i.test(c[3]||'')?'e':'h',s:'Pending',r:'',t:''})});
   $('bulk').value=keep.join('\n');$('bulkErr').textContent=bad.join('\n');save()};
 $('csv').onclick=function(){
   function q(s){s=String(s||'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-  var rows=[['Name','Number','Invite for','Status','Reason','Time']].concat(log.map(function(x){var p=x.p.replace(/^91(\d{10})$/,'91-$1');return [x.n,p,x.v==='a'?'All functions':'Reception only',x.s==='Check'?'Not confirmed':x.s==='Failed'?'Not sent':x.s,x.r,x.t]}));
+  var rows=[['Name','Number','Invite for','Language','Personal note','Status','Reason','Time']].concat(log.map(function(x){var p=x.p.replace(/^91(\d{10})$/,'91-$1');return [x.n,p,x.v==='a'?'All functions':'Reception only',x.l==='e'?'English':'Hindi',x.m,x.s==='Check'?'Not confirmed':x.s==='Failed'?'Not sent':x.s,x.r,x.t]}));
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\r\n')],{type:'text/csv'}));a.download='invitation-sheet.csv';document.body.appendChild(a);a.click();a.remove()};
 draw();
 })();

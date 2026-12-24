@@ -1,11 +1,20 @@
 /*  WEDDING DETAILS  —  this is the only file you need to edit.
     Change only the text BETWEEN the "quotes". Keep the quotes and commas.  */
 window.WEDDING = {
+  // Look and sound (easiest to change from studio.html)
+  theme: "lavender",          // lavender, rajwada, gulabi, mor, raat, kesariya
+  music: "music.mp3",        // music.mp3, music-santoor.mp3, music-bansuri.mp3, my-music.mp3
+  petals: true,
+  scratch: true,
+  pictures: false,           // true after uploading couple.jpg / ganesh.png / photo1.jpg
+
   familyTitle: "डाड निमंत्रण",
   mantra: "॥ श्री गणेशाय नमः ॥",
   verse1: "विघ्न हरण मंगल करण, गणनायक गणराज ।",
   verse2: "रिद्धि सिद्धि सहित पधारजो, पूरण करजो काज ॥",
   dateText: "सोमवार, 25 जनवरी 2027",
+  city: "हैदराबाद",
+  dayLine: "हैदराबाद में शुभ सोमवार",
   tithi: "सं. 2083, माघ बदी 3",
 
   groom: "चि. शुभम्",
@@ -47,6 +56,72 @@ window.WEDDING = {
   senderName: "पूरणमलजी जगदीशप्रसाद डाड",
   senderAddress: "चप्पल बाजार, काचीगुडा, हैदराबाद (तेलंगाना)",
   phones: ["9491381020", "7036333621", "7995161547"],
+
+  // English version (for colleagues)
+  en: {
+    "familyTitle": "The Dad Family",
+    "mantra": "॥ Shri Ganeshaya Namah ॥",
+    "verse1": "Remover of obstacles, bringer of good fortune, Lord Ganesha,",
+    "verse2": "grace us with Riddhi and Siddhi and bless this occasion.",
+    "dateText": "Monday, 25 January 2027",
+    "city": "Hyderabad",
+    "dayLine": "A Monday in Hyderabad",
+    "tithi": "Magh Badi 3, Samvat 2083",
+    "groom": "Shubham",
+    "groomGrand": "Grandson of Late Shri Puranmal Dad & Smt. Rajabai Dad",
+    "groomParents": "Son of Shri Jagdish Prasad Dad & Smt. Sangeeta Dad",
+    "bride": "Shruti",
+    "brideGrand": "Granddaughter of Late Shri Vitthaldas Soni & Smt. Kanta Devi Soni",
+    "brideParents": "Daughter of Shri Umesh Soni & Smt. Kavita Devi Soni",
+    "greeting": "Dear friends and colleagues,",
+    "blessing": "With the blessings of Shri Lakshmi Narayan and our elders, we are delighted to announce the wedding of",
+    "messageAll": "We would be honoured to have you and your family join us for the wedding celebrations and give the couple your blessings and good wishes.",
+    "messageReception": "We would be honoured to have you and your family join us for the wedding reception and dinner, and give the couple your good wishes.",
+    "events": [
+      [
+        "Vinayak Pujan",
+        "9:11 AM"
+      ],
+      [
+        "Tilak Ceremony",
+        "12:01 PM"
+      ],
+      [
+        "Mayra",
+        "2:01 PM"
+      ],
+      [
+        "Nikasi (groom's procession)",
+        "5:11 PM"
+      ],
+      [
+        "Wedding Ceremony",
+        "7:31 PM onwards"
+      ],
+      [
+        "Reception & Dinner",
+        "8:31 PM onwards"
+      ],
+      [
+        "Panigrahan Sanskar (sacred vows)",
+        "1:03 AM onwards (night of 25 January)"
+      ]
+    ],
+    "reception": [
+      "Reception & Dinner",
+      "8:31 PM onwards"
+    ],
+    "venueName": "Kushal Bhavan Kalyana Mandapam (Jain Dadawadi)",
+    "venueAddress": "Tarlagadda, Karwan, Hyderabad",
+    "baraat": "The baraat will proceed to Jain Dadawadi, Tarlagadda, where Shri Umeshkumar Rajgopal Soni of Attapur will receive it.",
+    "nanihal": "Shri Ramniwas Madangopal Jhanwar, Nizamabad",
+    "vineet": "Smt. Kesharbai Rameshchand Dad",
+    "snehprarthi": "Ramprasad, Omprakash, Balaprasad, Rajesh, Amit, Vishal, Hemant and the entire Dad family",
+    "senderName": "Puranmal Jagdish Prasad Dad",
+    "senderAddress": "Chappal Bazar, Kachiguda, Hyderabad (Telangana)",
+    "whatsappAll": "Dear {name},\n\nWith great joy, I invite you to my wedding with Shruti on Monday, 25 January 2027, in Hyderabad. It would mean a lot to have you with us for the celebrations.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham",
+    "whatsappReception": "Dear {name},\n\nWith great joy, I invite you to the reception and dinner for my wedding with Shruti on Monday, 25 January 2027, from 8:31 PM, in Hyderabad. It would mean a lot to have you with us.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham"
+  },
 
   // WhatsApp message. {name} and {link} are filled in automatically.
   whatsappAll: "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के शुभ विवाह में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}",

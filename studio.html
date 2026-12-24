@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Noto Sans Devanagari',sans-serif;background:#f4efe6;color:#2d1a1d}
+header{background:#3d0712;color:#f0cc7a;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header a{color:#fff}
+.wrap{display:flex;gap:20px;padding:20px;max-width:1100px;margin:auto;flex-wrap:wrap;align-items:flex-start}
+.panel{flex:1 1 360px;min-width:0}
+.phone{flex:0 0 auto;margin:auto;position:sticky;top:12px;text-align:center}
+iframe{width:min(375px,calc(100vw - 40px));height:min(720px,calc(100vh - 110px));border:10px solid #1c1c1c;border-radius:36px;background:#fff}
+.card{background:#fff;border:1px solid #e3d5bb;border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:1rem;margin:0 0 10px;color:#741727}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+button,.btn{font:inherit;border:1px solid #741727;background:#fff;color:#741727;border-radius:8px;padding:9px 14px;cursor:pointer}
+button.main{background:#741727;color:#fff;font-weight:600}
+.sw button i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-3px}
+button[aria-pressed=true]{outline:3px solid #c9973c}
+label{display:block;font-size:.85rem;font-weight:600;margin-top:10px}
+input[type=text],textarea,select{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font:inherit;margin-top:3px}
+audio{width:100%;margin-top:10px}
+#checks div{padding:3px 0}
+</style>
+</head>
+<body>
+<header><b>Invitation studio</b><span><a href="send.html">Send invitations →</a></span></header>
+<div class="wrap">
+<div class="panel">
+  <div class="card"><h2>1. Theme</h2><div class="sw" id="themes"></div></div>
+  <div class="card"><h2>2. Music</h2>
+    <select id="music"><option value="music.mp3">Shehnai</option><option value="music-santoor.mp3">Santoor</option><option value="music-bansuri.mp3">Bansuri (flute)</option><option value="my-music.mp3">My own MP3</option></select>
+    <label>Choose your own MP3 (under 5 MB is best)</label><input type="file" id="file" accept=".mp3,audio/mpeg">
+    <audio id="player" controls></audio>
+  </div>
+  <div class="card"><h2>3. Effects</h2>
+    <label><input type="checkbox" id="petals"> Falling petals</label>
+    <label><input type="checkbox" id="pictures"> Use my pictures (couple.jpg, ganesh.png, photo1-3.jpg uploaded to GitHub)</label></div>
+  <details class="card"><summary><b>4. Edit names, events and all details</b></summary><div id="fields"></div></details>
+  <div class="card"><h2>5. Test</h2>
+    <label>Guest name in preview</label><input type="text" id="guest" value="श्री रमेशजी एवं परिवार">
+    <label>Language</label><select id="lang"><option value="h">Hindi</option><option value="e">English</option></select>
+    <label>Personal note</label><input type="text" id="note">
+    <label>Version</label><select id="ver"><option value="a">All functions</option><option value="r">Reception only</option></select>
+    <p><button class="main" id="apply">Restart preview</button> <button id="run">Run checks</button></p>
+    <div id="checks"></div></div>
+  <div class="card"><h2>6. Publish to the website</h2>
+    <p>Guests see your changes a few minutes after you publish.</p>
+    <label>GitHub key (one-time setup)</label><input type="password" id="key" autocomplete="off" placeholder="Paste your key here">
+    <label><input type="checkbox" id="keep" checked> Remember on this device (only your own laptop or phone)</label>
+    <p><button class="main" id="publish">Publish changes</button></p>
+    <p id="pub" role="status"></p>
+    <details><summary>Other options</summary><p><button id="dl">Download my changes</button> <button id="reset">Discard draft</button> <button id="forget">Forget my key</button></p></details></div>
+</div>
+<div class="phone"><iframe id="frame" title="Preview"></iframe><br>Tap निमंत्रण खोलें inside the phone</div>
+</div>
+<script src="content.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+if(!window.WEDDING){document.body.innerHTML='<p style="padding:20px">content.js has a mistake. Upload a correct copy to GitHub.</p>';return}
+var cfg=JSON.parse(JSON.stringify(window.WEDDING)),ownFile=null,ownUrl='';
+try{var s=JSON.parse(localStorage.getItem('studio-draft'));if(s&&s.cfg)cfg=Object.assign(cfg,s.cfg);if(s){$('guest').value=s.n;$('ver').value=s.v;$('lang').value=s.l||'h';$('note').value=s.m||''}}catch(e){}
+cfg.theme=cfg.theme||'lavender';cfg.music=cfg.music||'music.mp3';
+var themes={lavender:['Lavender garden','#a98cc9'],rajwada:['Rajwada maroon','#741727'],gulabi:['Gulabi rose','#a63a5b'],mor:['Mor peacock','#0d5c63'],raat:['Raat midnight','#2b2a63'],kesariya:['Kesariya','#c4560c']};
+Object.keys(themes).forEach(function(k){var b=document.createElement('button'),i=document.createElement('i');i.style.background=themes[k][1];b.append(i,themes[k][0]);b.dataset.k=k;b.onclick=function(){cfg.theme=k;marks();preview()};$('themes').appendChild(b)});
+function marks(){document.querySelectorAll('#themes button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===cfg.theme)})}
+var nice={familyTitle:'Family heading',mantra:'Mantra',verse1:'Verse line 1',verse2:'Verse line 2',dateText:'Date as shown',city:'City',dayLine:'Line above the calendar',tithi:'Tithi',groom:'Groom name',groomGrand:'Groom grandparents',groomParents:'Groom parents',bride:'Bride name',brideGrand:'Bride grandparents',brideParents:'Bride parents',greeting:'Greeting',blessing:'Blessing line',messageAll:'Message (all functions)',messageReception:'Message (reception)',startAll:'Countdown and calendar: all functions (year-month-dayThour:minute)',startReception:'Countdown and calendar: reception',venueName:'Venue',venueAddress:'Venue address',mapLink:'Google Maps link',baraat:'Baraat',nanihal:'Nanihal',vineet:'Vineet',snehprarthi:'Snehprarthi',senderName:'Sender',senderAddress:'Sender address',whatsappAll:'WhatsApp message (all). Keep {name} and {link}',whatsappReception:'WhatsApp message (reception). Keep {name} and {link}'};
+var skip=['theme','music','petals','scratch','pictures','en','events','reception','phones'];
+function group(title){var d=document.createElement('details'),m=document.createElement('summary');m.textContent=title;m.style.cssText='font-weight:600;padding:8px 0';d.appendChild(m);$('fields').appendChild(d);return d}
+function field(box,label,val,set){var l=document.createElement('label'),t=document.createElement(val.length>45||val.indexOf('\n')>-1?'textarea':'input');l.textContent=label;if(t.tagName==='INPUT')t.type='text';else t.rows=3;t.value=val;t.onchange=function(){set(t.value.trim());preview()};box.append(l,t)}
+function build(){
+  var open=[].map.call(document.querySelectorAll('#fields details'),function(d){return d.open});$('fields').textContent='';
+  [['Hindi: names and text',cfg],['English: names and text',cfg.en]].forEach(function(p){if(!p[1])return;var box=group(p[0]);Object.keys(p[1]).forEach(function(k){if(skip.indexOf(k)<0&&typeof p[1][k]==='string')field(box,nice[k]||k,p[1][k],function(v){p[1][k]=v})})});
+  var box=group('Events and timings');
+  function h(t){var e=document.createElement('p');e.textContent=t;e.style.cssText='margin:16px 0 0;font-weight:700;color:#741727';box.appendChild(e)}
+  cfg.events.forEach(function(ev,i){h('Event '+(i+1));field(box,'Name (Hindi)',ev[0],function(v){ev[0]=v});field(box,'Time (Hindi)',ev[1],function(v){ev[1]=v});
+    var e=cfg.en&&cfg.en.events[i];if(e){field(box,'Name (English)',e[0],function(v){e[0]=v});field(box,'Time (English)',e[1],function(v){e[1]=v})}
+    var r=document.createElement('button');r.textContent='Remove event '+(i+1);r.style.marginTop='6px';r.onclick=function(){if(confirm('Remove '+ev[0]+'?')){cfg.events.splice(i,1);if(cfg.en)cfg.en.events.splice(i,1);build();preview()}};box.appendChild(r)});
+  var add=document.createElement('button');add.textContent='+ Add event';add.style.marginTop='14px';add.onclick=function(){cfg.events.push(['नया कार्यक्रम','समय']);if(cfg.en)cfg.en.events.push(['New event','Time']);build();preview()};box.appendChild(document.createElement('br'));box.appendChild(add);
+  h('Reception-only version');[['Hindi',cfg],['English',cfg.en]].forEach(function(p){if(!p[1])return;field(box,'Name ('+p[0]+')',p[1].reception[0],function(v){p[1].reception[0]=v});field(box,'Time ('+p[0]+')',p[1].reception[1],function(v){p[1].reception[1]=v})});
+  field(group('Phone numbers'),'10-digit numbers, separated by commas',cfg.phones.join(', '),function(v){cfg.phones=v.split(',').map(function(x){return x.replace(/\D/g,'')}).filter(Boolean)});
+  [].forEach.call(document.querySelectorAll('#fields details'),function(d,i){d.open=!!open[i]})}
+build();
+$('music').value=cfg.music;$('petals').checked=cfg.petals!==false;$('pictures').checked=!!cfg.pictures;
+function source(){return cfg.music==='my-music.mp3'&&ownUrl?ownUrl:cfg.music}
+function preview(){
+  try{localStorage.setItem('studio-draft',JSON.stringify({cfg:cfg,n:$('guest').value,v:$('ver').value,l:$('lang').value,m:$('note').value,musicUrl:cfg.music==='my-music.mp3'?ownUrl:''}))}catch(e){alert('This browser cannot save the draft. Use normal Chrome.')}
+  $('frame').src='index.html?preview=1&t='+Date.now()}
+$('music').onchange=function(){cfg.music=this.value;$('player').src=source();preview()};
+$('file').onchange=function(){var f=this.files[0];if(!f)return;if(!/\.mp3$/i.test(f.name)){alert('Please choose an MP3 file.');return}ownFile=f;ownUrl=URL.createObjectURL(f);cfg.music='my-music.mp3';$('music').value=cfg.music;$('player').src=ownUrl;preview()};
+$('petals').onchange=function(){cfg.petals=this.checked;preview()};
+$('pictures').onchange=function(){cfg.pictures=this.checked;preview()};
+$('lang').onchange=$('note').onchange=$('guest').onchange=$('ver').onchange=$('apply').onclick=preview;
+function save(name,blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+var owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
+try{$('key').value=localStorage.getItem('studio-key')||''}catch(e){}
+$('forget').onclick=function(){localStorage.removeItem('studio-key');$('key').value='';$('pub').textContent='Key removed from this device.'};
+function content(){return '/* Saved from studio.html */\nwindow.WEDDING = '+JSON.stringify(cfg,null,2)+';\n'}
+function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1])};r.onerror=no;r.readAsDataURL(blob)})}
+function put(path,blob,key){
+  var url='https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+path,head={Authorization:'Bearer '+key,Accept:'application/vnd.github+json'};
+  function fail(r){throw new Error(r.status===401?'The key is wrong or has expired.':r.status===403||r.status===404?'The key cannot write to this repository. Check it has Contents: Read and write.':'GitHub replied with error '+r.status+'. Please try again.')}
+  return fetch(url,{headers:head,cache:'no-store'}).then(function(r){if(r.status===404)return {};if(!r.ok)fail(r);return r.json()}).then(function(old){
+    return b64(blob).then(function(data){return fetch(url,{method:'PUT',headers:head,body:JSON.stringify({message:'Update '+path+' from studio',content:data,sha:old.sha})})}).then(function(r){if(!r.ok)fail(r)})})}
+$('publish').onclick=function(){
+  var key=$('key').value.trim(),btn=this;
+  if(!/\.github\.io$/.test(location.hostname)){$('pub').textContent='Publishing works only from your live studio page on github.io.';return}
+  if(!key){$('pub').textContent='Paste your GitHub key first.';return}
+  if(cfg.music==='my-music.mp3'&&!ownFile&&window.WEDDING.music!=='my-music.mp3'){$('pub').textContent='Choose your MP3 again, then publish.';return}
+  if(!confirm('Publish these changes for all guests?'))return;
+  btn.disabled=true;$('pub').textContent='Publishing…';
+  var first=cfg.music==='my-music.mp3'&&ownFile?put('my-music.mp3',ownFile,key):Promise.resolve();
+  first.then(function(){return put('content.js',new Blob([content()]),key)}).then(function(){
+    if($('keep').checked)localStorage.setItem('studio-key',key);else localStorage.removeItem('studio-key');
+    localStorage.removeItem('studio-draft');$('pub').textContent='✅ Published. Wait about 5 minutes, then refresh the invitation.'
+  }).catch(function(e){$('pub').textContent='❌ Not published. '+e.message}).then(function(){btn.disabled=false})};
+$('dl').onclick=function(){
+  if(cfg.music==='my-music.mp3'&&!ownFile&&window.WEDDING.music!=='my-music.mp3'){alert('Choose your MP3 again, then download.');return}
+  save('content.js',new Blob(['/* Saved from studio.html */\nwindow.WEDDING = '+JSON.stringify(cfg,null,2)+';\n'],{type:'text/javascript'}));
+  if(cfg.music==='my-music.mp3'&&ownFile)setTimeout(function(){save('my-music.mp3',ownFile)},600);
+  $('pub').textContent='Downloaded. On GitHub: Add file → Upload files → drag the download in → Commit changes. The file must be named exactly content.js (not "content (1).js").'};
+$('reset').onclick=function(){if(confirm('Discard your draft and go back to the published version?')){localStorage.removeItem('studio-draft');location.reload()}};
+function has(u){return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok}).catch(function(){return false})}
+$('run').onclick=function(){
+  var box=$('checks');box.textContent='Checking…';
+  var list=['index.html','send.html','art.js','scene.js','fonts.css',cfg.music];
+  Promise.all(list.map(function(f){return f==='my-music.mp3'&&ownUrl?Promise.resolve(true):has(f)})).then(function(ok){
+    box.textContent='';
+    function line(good,text){var d=document.createElement('div');d.textContent=(good?'✅ ':'❌ ')+text;box.appendChild(d)}
+    list.forEach(function(f,i){line(ok[i],f+(ok[i]?' found':' missing on the website'))});
+    var empty=Object.keys(nice).filter(function(k){return !String(cfg[k]||'').trim()});
+    line(!empty.length,empty.length?'Empty: '+empty.map(function(k){return nice[k]}).join(', '):'No empty text fields');
+    line(/^https:\/\//.test(cfg.mapLink),'Map link starts with https://');
+    line(cfg.phones.every(function(p){return /^[6-9]\d{9}$/.test(p)}),'Phone numbers have 10 digits')})};
+marks();$('player').src=source();preview();
+})();
+</script>
+</body>
+</html>
