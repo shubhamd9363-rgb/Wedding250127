@@ -67,7 +67,7 @@ function hoop(date,en){var y=date.y,mo=date.m,first=(new Date(Date.UTC(y,mo,1)).
  tx(170,86,(en?['January','February','March','April','May','June','July','August','September','October','November','December']:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'])[mo]+' '+y,22);
  (en?['Mo','Tu','We','Th','Fr','Sa','Su']:['सो','मं','बु','गु','शु','श','र']).forEach(function(d,i){tx(74+i*32,122,d,13,'#a4709b')});
  for(var d=1;d<=days;d++){var k=first+d-1,x=74+(k%7)*32,yy=150+Math.floor(k/7)*27;if(d===date.d)s+='<path class="heart" d="M'+x+' '+(yy+11)+'C'+(x-30)+' '+(yy-8)+' '+(x-10)+' '+(yy-25)+' '+x+' '+(yy-12)+'C'+(x+10)+' '+(yy-25)+' '+(x+30)+' '+(yy-8)+' '+x+' '+(yy+11)+'Z" fill="#e9a9c0" stroke="#a33c74" stroke-width="2"/>';tx(x,yy,d,14)}
- s+=leaf(20,120,-100,1.2)+leaf(60,285,30,1.3)+rose(38,95,26,0)+rose(24,140,17,2)+rose(68,62,16,1)+leaf(300,280,-140,1.3)+rose(296,268,30,0)+rose(268,304,20,1)+rose(318,228,17,2);
+ s+=leaf(20,120,-100,1.2)+leaf(60,285,30,1.3)+rose(38,95,26,0)+rose(24,140,17,2)+rose(68,62,16,1)+leaf(312,300,-140,1.2)+rose(306,292,28,0)+rose(268,320,19,1)+rose(324,252,15,2);
  return svg('0 0 340 350',s)}
 window.SCENE={cluster:function(){return svg('0 0 150 165',cluster())},peacock:peacock,ribbon:ribbon,hero:hero,hoop:hoop,
  lotus:function(){var s='';[-70,-45,-20,20,45,70,0].forEach(function(a,i){s+=g('<path d="M0 0C-20-18-14-46 0-60C14-46 20-18 0 0Z" fill="'+(i%2?'#efb9cf':'#e79ab9')+'" stroke="#c9993f"/>',100,62,a,i==6?1.05:.95)});return svg('0 0 200 70',s)}};
