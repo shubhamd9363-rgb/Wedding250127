@@ -1,7 +1,7 @@
 /* Saved from studio.html */
 window.WEDDING = {
   "theme": "lavender",
-  "music": "my-music.mp3",
+  "music": "upload-1798094679810-7.mp3",
   "petals": true,
   "scratch": true,
   "pictures": false,
@@ -83,10 +83,10 @@ window.WEDDING = {
     "dayLine": "A Monday in Hyderabad",
     "tithi": "Magh Badi 3, Samvat 2083",
     "groom": "Shubham",
-    "groomGrand": "",
+    "groomGrand": "Grandson of Late Shri Puranmal Dad & Smt. Rajabai Dad",
     "groomParents": "Son of Shri Jagdish Prasad Dad & Smt. Sangeeta Dad",
     "bride": "Shruti",
-    "brideGrand": "",
+    "brideGrand": "Granddaughter of Late Shri Vitthaldas Soni & Smt. Kanta Devi Soni",
     "brideParents": "Daughter of Shri Umesh Soni & Smt. Kavita Devi Soni",
     "greeting": "Dear friends and colleagues,",
     "blessing": "With the blessings of Shri Lakshmi Narayan and our elders, we are delighted to announce the wedding of",
@@ -138,5 +138,20 @@ window.WEDDING = {
     "whatsappReception": "Dear {name},\n\nWith great joy, I invite you to the reception and dinner for my wedding with Shruti on Monday, 25 January 2027, from 8:31 PM, in Hyderabad. It would mean a lot to have you with us.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham"
   },
   "whatsappAll": "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के शुभ विवाह में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}",
-  "whatsappReception": "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के विवाह के स्वागत समारोह एवं प्रीतिभोज में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}"
+  "whatsappReception": "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के विवाह के स्वागत समारोह एवं प्रीतिभोज में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}",
+  "tracks": [
+    {
+      "file": "upload-1798094679810-7.mp3",
+      "name": "Rajasthani_Wedding_Invitation_Video___Marwari_Wedding_Invitation___Wedding_Video_Invitation_Indian(256k)"
+    },
+    {
+      "file": "upload-1798094679830-11.mp3",
+      "name": "Rajasthani__Marwari__Marwadi_Wedding_Invitation_Video___Rajasthani_Traditional_Invitation(0)"
+    },
+    {
+      "file": "upload-1798094679841-13.mp3",
+      "name": "Royal_Hindu_Wedding_Invitation_Video____e-card____Whatsapp_invite____WT-35____Save_the_Date(256k)"
+    }
+  ],
+  "musicMode": "random"
 };
