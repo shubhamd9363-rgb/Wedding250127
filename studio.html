@@ -29,15 +29,20 @@ audio{width:100%;margin-top:10px}
 </head>
 <body>
 <header><b>Invitation studio</b><span><a href="send.html">Send invitations →</a></span></header>
+<div id="dirty" hidden role="status" style="position:sticky;top:0;z-index:5;background:#ffe9b0;padding:10px 20px;font-weight:600">You have changes that guests cannot see yet. Scroll to "Publish to the website" and click Publish changes.</div>
 <div class="wrap">
 <div class="panel">
   <div class="card"><h2>1. Theme</h2><div class="sw" id="themes"></div></div>
   <div class="card"><h2>2. Music</h2>
-    <select id="music"><option value="music.mp3">Shehnai</option><option value="music-santoor.mp3">Santoor</option><option value="music-bansuri.mp3">Bansuri (flute)</option><option value="my-music.mp3">My own MP3</option></select>
-    <label>Choose your own MP3 (under 5 MB is best)</label><input type="file" id="file" accept=".mp3,audio/mpeg">
+    <label>Who chooses the music?</label>
+    <select id="mode"><option value="one">I choose: same music for every guest</option><option value="random">The invitation chooses: any one from my list</option></select>
+    <div id="tracks"></div>
+    <label>Add your MP3 files (you can select several)</label><input type="file" id="file" accept=".mp3,audio/mpeg" multiple>
     <audio id="player" controls></audio>
+    <p><small>Guests hear changes only after you click Publish.</small></p>
   </div>
   <div class="card"><h2>3. Effects</h2>
+    <label>How guests move through the invite</label><select id="nav"><option value="buttons">Tap Next and Back</option><option value="scroll">Scroll</option></select>
     <label><input type="checkbox" id="petals"> Falling petals</label>
     <label><input type="checkbox" id="pictures"> Use my pictures (couple.jpg, ganesh.png, photo1-3.jpg uploaded to GitHub)</label></div>
   <details class="card"><summary><b>4. Edit names, events and all details</b></summary><div id="fields"></div></details>
@@ -58,19 +63,19 @@ audio{width:100%;margin-top:10px}
 </div>
 <div class="phone"><iframe id="frame" title="Preview"></iframe><br>Tap निमंत्रण खोलें inside the phone</div>
 </div>
-<script src="content.js"></script>
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 if(!window.WEDDING){document.body.innerHTML='<p style="padding:20px">content.js has a mistake. Upload a correct copy to GitHub.</p>';return}
-var cfg=JSON.parse(JSON.stringify(window.WEDDING)),ownFile=null,ownUrl='';
+var cfg=JSON.parse(JSON.stringify(window.WEDDING));
 try{var s=JSON.parse(localStorage.getItem('studio-draft'));if(s&&s.cfg)cfg=Object.assign(cfg,s.cfg);if(s){$('guest').value=s.n;$('ver').value=s.v;$('lang').value=s.l||'h';$('note').value=s.m||''}}catch(e){}
 cfg.theme=cfg.theme||'lavender';cfg.music=cfg.music||'music.mp3';
 var themes={lavender:['Lavender garden','#a98cc9'],rajwada:['Rajwada maroon','#741727'],gulabi:['Gulabi rose','#a63a5b'],mor:['Mor peacock','#0d5c63'],raat:['Raat midnight','#2b2a63'],kesariya:['Kesariya','#c4560c']};
 Object.keys(themes).forEach(function(k){var b=document.createElement('button'),i=document.createElement('i');i.style.background=themes[k][1];b.append(i,themes[k][0]);b.dataset.k=k;b.onclick=function(){cfg.theme=k;marks();preview()};$('themes').appendChild(b)});
 function marks(){document.querySelectorAll('#themes button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===cfg.theme)})}
 var nice={familyTitle:'Family heading',mantra:'Mantra',verse1:'Verse line 1',verse2:'Verse line 2',dateText:'Date as shown',city:'City',dayLine:'Line above the calendar',tithi:'Tithi',groom:'Groom name',groomGrand:'Groom grandparents',groomParents:'Groom parents',bride:'Bride name',brideGrand:'Bride grandparents',brideParents:'Bride parents',greeting:'Greeting',blessing:'Blessing line',messageAll:'Message (all functions)',messageReception:'Message (reception)',startAll:'Countdown and calendar: all functions (year-month-dayThour:minute)',startReception:'Countdown and calendar: reception',venueName:'Venue',venueAddress:'Venue address',mapLink:'Google Maps link',baraat:'Baraat',nanihal:'Nanihal',vineet:'Vineet',snehprarthi:'Snehprarthi',senderName:'Sender',senderAddress:'Sender address',whatsappAll:'WhatsApp message (all). Keep {name} and {link}',whatsappReception:'WhatsApp message (reception). Keep {name} and {link}'};
-var skip=['theme','music','petals','scratch','pictures','en','events','reception','phones'];
+var skip=['tracks','musicMode','nav','theme','music','petals','scratch','pictures','en','events','reception','phones'];
 function group(title){var d=document.createElement('details'),m=document.createElement('summary');m.textContent=title;m.style.cssText='font-weight:600;padding:8px 0';d.appendChild(m);$('fields').appendChild(d);return d}
 function field(box,label,val,set){var l=document.createElement('label'),t=document.createElement(val.length>45||val.indexOf('\n')>-1?'textarea':'input');l.textContent=label;if(t.tagName==='INPUT')t.type='text';else t.rows=3;t.value=val;t.onchange=function(){set(t.value.trim());preview()};box.append(l,t)}
 function build(){
@@ -86,13 +91,43 @@ function build(){
   field(group('Phone numbers'),'10-digit numbers, separated by commas',cfg.phones.join(', '),function(v){cfg.phones=v.split(',').map(function(x){return x.replace(/\D/g,'')}).filter(Boolean)});
   [].forEach.call(document.querySelectorAll('#fields details'),function(d,i){d.open=!!open[i]})}
 build();
-$('music').value=cfg.music;$('petals').checked=cfg.petals!==false;$('pictures').checked=!!cfg.pictures;
-function source(){return cfg.music==='my-music.mp3'&&ownUrl?ownUrl:cfg.music}
+$('petals').checked=cfg.petals!==false;$('nav').value=cfg.nav||'buttons';$('nav').onchange=function(){cfg.nav=this.value;preview()};$('pictures').checked=!!cfg.pictures;
+var DEF=[{file:'music.mp3',name:'Shehnai'},{file:'music-santoor.mp3',name:'Santoor'},{file:'music-bansuri.mp3',name:'Bansuri (flute)'}];
+var pending={};
+function tracksOf(c){var t=(c.tracks&&c.tracks.length?c.tracks:DEF).slice();if(c.music&&!t.some(function(x){return x.file===c.music}))t.push({file:c.music,name:'My music'});return t}
+var published=JSON.parse(JSON.stringify(window.WEDDING));
+cfg.tracks=tracksOf(cfg).filter(function(t){return !/^upload-/.test(t.file)||tracksOf(published).some(function(x){return x.file===t.file})});
+if(!cfg.tracks.length)cfg.tracks=tracksOf(published);
+cfg.musicMode=cfg.musicMode||'one';
+function fix(){if(!cfg.tracks.some(function(t){return t.file===cfg.music}))cfg.music=cfg.tracks[0].file}
+function urls(){var o={};Object.keys(pending).forEach(function(k){o[k]=pending[k].url});return o}
+function norm(c){var o=JSON.parse(JSON.stringify(c));o.tracks=tracksOf(o);o.musicMode=o.musicMode||'one';o.theme=o.theme||'lavender';o.music=o.music||'music.mp3';return JSON.stringify(o,Object.keys(flat(o)).sort())}
+function flat(o,k){k=k||{};if(o&&typeof o==='object')Object.keys(o).forEach(function(n){k[n]=1;flat(o[n],k)});return k}
+function banner(){$('dirty').hidden=norm(cfg)===norm(published)}
+function drawTracks(){
+  fix();var box=$('tracks');box.textContent='';
+  cfg.tracks.forEach(function(t){
+    var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap';
+    var r=document.createElement('input');r.type='radio';r.name='tr';r.checked=cfg.music===t.file;r.disabled=cfg.musicMode==='random';r.setAttribute('aria-label','Use '+t.name);
+    r.onchange=function(){cfg.music=t.file;preview()};
+    var n=document.createElement('span');n.textContent=t.name+(pending[t.file]?' (not published yet)':'');n.style.cssText='flex:1;min-width:120px;overflow-wrap:anywhere';
+    var p=document.createElement('button');p.textContent='▶ Listen';p.onclick=function(){var a=$('player');a.src=pending[t.file]?pending[t.file].url:t.file;a.play()};
+    var d=document.createElement('button');d.textContent='Delete';d.disabled=cfg.tracks.length===1;
+    d.onclick=function(){if(!confirm('Delete '+t.name+'? It leaves the website when you publish.'))return;cfg.tracks=cfg.tracks.filter(function(x){return x!==t});delete pending[t.file];$('player').removeAttribute('src');drawTracks();preview()};
+    row.append(r,n,p,d);box.appendChild(row)})}
 function preview(){
-  try{localStorage.setItem('studio-draft',JSON.stringify({cfg:cfg,n:$('guest').value,v:$('ver').value,l:$('lang').value,m:$('note').value,musicUrl:cfg.music==='my-music.mp3'?ownUrl:''}))}catch(e){alert('This browser cannot save the draft. Use normal Chrome.')}
-  $('frame').src='index.html?preview=1&t='+Date.now()}
-$('music').onchange=function(){cfg.music=this.value;$('player').src=source();preview()};
-$('file').onchange=function(){var f=this.files[0];if(!f)return;if(!/\.mp3$/i.test(f.name)){alert('Please choose an MP3 file.');return}ownFile=f;ownUrl=URL.createObjectURL(f);cfg.music='my-music.mp3';$('music').value=cfg.music;$('player').src=ownUrl;preview()};
+  try{localStorage.setItem('studio-draft',JSON.stringify({cfg:cfg,n:$('guest').value,v:$('ver').value,l:$('lang').value,m:$('note').value,urls:urls()}))}catch(e){alert('This browser cannot save the draft. Use normal Chrome.')}
+  banner();$('frame').src='index.html?preview=1&t='+Date.now()}
+$('mode').value=cfg.musicMode;
+$('mode').onchange=function(){cfg.musicMode=this.value;drawTracks();preview()};
+$('file').onchange=function(){
+  var bad=[],first='';
+  [].forEach.call(this.files,function(f,i){
+    if(!/\.mp3$/i.test(f.name)||f.size>8e6){bad.push(f.name);return}
+    var file='upload-'+Date.now()+'-'+i+'.mp3';pending[file]={blob:f,url:URL.createObjectURL(f)};
+    cfg.tracks.push({file:file,name:f.name.replace(/\.mp3$/i,'')});first=first||file});
+  this.value='';if(first)cfg.music=first;drawTracks();preview();
+  if(bad.length)alert('Not added (only MP3 under 8 MB): '+bad.join(', '))};
 $('petals').onchange=function(){cfg.petals=this.checked;preview()};
 $('pictures').onchange=function(){cfg.pictures=this.checked;preview()};
 $('lang').onchange=$('note').onchange=$('guest').onchange=$('ver').onchange=$('apply').onclick=preview;
@@ -111,25 +146,31 @@ $('publish').onclick=function(){
   var key=$('key').value.trim(),btn=this;
   if(!/\.github\.io$/.test(location.hostname)){$('pub').textContent='Publishing works only from your live studio page on github.io.';return}
   if(!key){$('pub').textContent='Paste your GitHub key first.';return}
-  if(cfg.music==='my-music.mp3'&&!ownFile&&window.WEDDING.music!=='my-music.mp3'){$('pub').textContent='Choose your MP3 again, then publish.';return}
   if(!confirm('Publish these changes for all guests?'))return;
   btn.disabled=true;$('pub').textContent='Publishing…';
-  var first=cfg.music==='my-music.mp3'&&ownFile?put('my-music.mp3',ownFile,key):Promise.resolve();
-  first.then(function(){return put('content.js',new Blob([content()]),key)}).then(function(){
+  var keep=cfg.tracks.map(function(t){return t.file});
+  var gone=tracksOf(published).map(function(t){return t.file}).filter(function(f){return keep.indexOf(f)<0});
+  keep.filter(function(f){return pending[f]}).reduce(function(p,f){return p.then(function(){$('pub').textContent='Uploading music…';return put(f,pending[f].blob,key)})},Promise.resolve())
+  .then(function(){return put('content.js',new Blob([content()]),key)}).then(function(){
     if($('keep').checked)localStorage.setItem('studio-key',key);else localStorage.removeItem('studio-key');
-    localStorage.removeItem('studio-draft');$('pub').textContent='✅ Published. Wait about 5 minutes, then refresh the invitation.'
+    published=JSON.parse(JSON.stringify(cfg));window.WEDDING=published;pending={};localStorage.removeItem('studio-draft');drawTracks();banner();
+    return gone.reduce(function(p,f){return p.then(function(){return del(f,key)})},Promise.resolve()).then(function(){
+      $('pub').textContent='✅ Published. Wait about 5 minutes, then reopen the invitation.'},function(){
+      $('pub').textContent='✅ Published, but a deleted music file could not be removed from GitHub. Delete it there if you like.'})
   }).catch(function(e){$('pub').textContent='❌ Not published. '+e.message}).then(function(){btn.disabled=false})};
+function del(path,key){
+  var url='https://api.github.com/repos/'+owner+'/'+repo+'/contents/'+path,head={Authorization:'Bearer '+key,Accept:'application/vnd.github.object+json'};
+  return fetch(url,{headers:head,cache:'no-store'}).then(function(r){if(r.status===404)return;if(!r.ok)throw 0;return r.json().then(function(o){
+    return fetch(url,{method:'DELETE',headers:head,body:JSON.stringify({message:'Remove '+path,sha:o.sha})}).then(function(x){if(!x.ok)throw 0})})})}
 $('dl').onclick=function(){
-  if(cfg.music==='my-music.mp3'&&!ownFile&&window.WEDDING.music!=='my-music.mp3'){alert('Choose your MP3 again, then download.');return}
   save('content.js',new Blob(['/* Saved from studio.html */\nwindow.WEDDING = '+JSON.stringify(cfg,null,2)+';\n'],{type:'text/javascript'}));
-  if(cfg.music==='my-music.mp3'&&ownFile)setTimeout(function(){save('my-music.mp3',ownFile)},600);
   $('pub').textContent='Downloaded. On GitHub: Add file → Upload files → drag the download in → Commit changes. The file must be named exactly content.js (not "content (1).js").'};
 $('reset').onclick=function(){if(confirm('Discard your draft and go back to the published version?')){localStorage.removeItem('studio-draft');location.reload()}};
 function has(u){return fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok}).catch(function(){return false})}
 $('run').onclick=function(){
   var box=$('checks');box.textContent='Checking…';
-  var list=['index.html','send.html','art.js','scene.js','fonts.css',cfg.music];
-  Promise.all(list.map(function(f){return f==='my-music.mp3'&&ownUrl?Promise.resolve(true):has(f)})).then(function(ok){
+  var list=['index.html','send.html','art.js','scene.js','fonts.css'].concat(cfg.tracks.map(function(t){return t.file}));
+  Promise.all(list.map(function(f){return pending[f]?Promise.resolve(true):has(f)})).then(function(ok){
     box.textContent='';
     function line(good,text){var d=document.createElement('div');d.textContent=(good?'✅ ':'❌ ')+text;box.appendChild(d)}
     list.forEach(function(f,i){line(ok[i],f+(ok[i]?' found':' missing on the website'))});
@@ -137,7 +178,7 @@ $('run').onclick=function(){
     line(!empty.length,empty.length?'Empty: '+empty.map(function(k){return nice[k]}).join(', '):'No empty text fields');
     line(/^https:\/\//.test(cfg.mapLink),'Map link starts with https://');
     line(cfg.phones.every(function(p){return /^[6-9]\d{9}$/.test(p)}),'Phone numbers have 10 digits')})};
-marks();$('player').src=source();preview();
+marks();drawTracks();preview();
 })();
 </script>
 </body>

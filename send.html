@@ -66,7 +66,7 @@ button.main{background:#701624;color:#fff}
   <div class="err" id="bulkErr"></div>
 </details>
 <p><small>The guest sheet is saved only in this browser on this device. Always use the same one, and download a copy after each sending session.</small></p>
-<script src="content.js"></script>
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},W=window.WEDDING,KEY='invite-log-v1',log=[],current=null;

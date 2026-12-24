@@ -6,7 +6,11 @@
 <meta name="robots" content="noindex">
 <title>शुभ विवाह — शुभम् संग श्रुति</title>
 <meta property="og:title" content="शुभ विवाह — शुभम् संग श्रुति">
-<meta property="og:description" content="सादर निमंत्रण">
+<meta property="og:description" content="सादर निमंत्रण • You are invited">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shubhamd9363-rgb.github.io/Wedding250127/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{--m:#741727;--d:#3d0712;--i:#fbf1dc;--g:#c9973c;--l:#f0cc7a;--c:#c4243c}
@@ -143,6 +147,34 @@ html:not([data-theme=lavender]) .door{background:repeating-linear-gradient(90deg
 @keyframes draw{to{stroke-dashoffset:0;fill-opacity:1}}
 .photos img{display:block;width:100%;max-width:330px;margin:0 auto 18px;border:8px solid #fff;box-shadow:0 10px 26px #0003}
 @media(prefers-reduced-motion:reduce){.heart{stroke-dashoffset:0;fill-opacity:1}.idol,#veil h2{opacity:1;transform:none}}
+/* tap-through mode */
+body.slides{overflow:hidden;height:100vh;height:100svh}
+body.slides main{position:fixed;inset:0;margin:auto;overflow:hidden;height:100%}
+body.slides main>section{position:absolute;inset:0;height:auto;min-height:0;justify-content:safe center;overflow-y:auto;overflow-x:hidden;padding-bottom:104px;opacity:0;visibility:hidden;transform:scale(1.12);clip-path:circle(0% at 50% 92%);transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.6,0,.3,1),visibility 0s .9s}
+body.slides main>section.cur{opacity:1;visibility:visible;transform:none;clip-path:circle(150% at 50% 92%);z-index:2;transition:opacity .5s,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.6,0,.3,1)}
+body.slides #hero{padding-bottom:0}
+body.slides #hero .scroll,body.slides .down{display:none}
+#nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:auto;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#0006)}
+#nav .btn{margin:0;padding:8px 18px;white-space:nowrap}
+#nav .btn[disabled]{visibility:hidden}
+#dots{display:flex;gap:5px}
+#dots i{width:7px;height:7px;border-radius:9px;background:#fff9;box-shadow:0 0 3px #0008;transition:width .4s,background .4s}
+#dots i.on{width:18px;background:var(--l)}
+body.slides #sound{bottom:auto;top:12px;right:12px;width:40px;height:40px}
+.cur #hero,#hero.cur .bg svg{animation:kb 12s ease-out both;transform-origin:50% 70%}
+@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
+.cur .fl{animation:flo 5s ease-in-out infinite alternate;transform-origin:0 0}
+.cur .fl.tr{animation-name:flor}
+@keyframes flo{from{transform:rotate(-3deg)}to{transform:rotate(3deg) scale(1.05)}}
+@keyframes flor{from{transform:scaleX(-1) rotate(-3deg)}to{transform:scaleX(-1) rotate(3deg) scale(1.05)}}
+.cur #horse{animation:inl 2s cubic-bezier(.2,.7,.2,1) both,trot .6s 2s ease-in-out 6 alternate}
+.cur #doli{animation:inr 2s cubic-bezier(.2,.7,.2,1) both,trot .7s 2s ease-in-out 6 alternate}
+@keyframes inl{from{transform:translateX(-140%)}}@keyframes inr{from{transform:translateX(140%)}}@keyframes trot{to{translate:0 -6px}}
+.cur .hoop{animation:swing 1.6s ease-out .4s both;transform-origin:50% 0}
+@keyframes swing{0%{rotate:-9deg}35%{rotate:6deg}65%{rotate:-3deg}100%{rotate:0deg}}
+.cur .count div{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.cur .count div:nth-child(2){animation-delay:.15s}.cur .count div:nth-child(3){animation-delay:.3s}.cur .count div:nth-child(4){animation-delay:.45s}
+@keyframes pop{from{transform:scale(0)}}
 </style>
 </head>
 <body class="locked">
@@ -226,12 +258,13 @@ html:not([data-theme=lavender]) .door{background:repeating-linear-gradient(90deg
     <div class="rv" id="phones"></div>
   </section>
 </main>
+<nav id="nav" hidden><button class="btn" id="prev"></button><span id="dots"></span><button class="btn" id="next"></button></nav>
 <canvas id="sky"></canvas>
 <button id="sound" aria-label="संगीत चालू या बंद">♫</button>
 <audio id="music" loop preload="auto"></audio>
 <script src="art.js"></script>
 <script src="scene.js"></script>
-<script src="content.js"></script>
+<script>document.write('<script src="content.js?v='+Date.now()+'"><\/script>')</script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)},all$=function(s){return document.querySelectorAll(s)};
@@ -300,11 +333,35 @@ function watch(){all$('.rv,li').forEach(function(e,i){e.style.transitionDelay=e.
 var line=document.querySelector('ol>b'),road=document.querySelector('.road');
 function scroll(){var h=innerHeight,o=$('events').getBoundingClientRect();line.style.height=Math.max(0,Math.min(o.height,h*.65-o.top))+'px';
  if(!calm){var r=road.getBoundingClientRect(),f=Math.max(0,Math.min(1,(h-r.top)/(h*.6)));$('horse').style.transform='translateX('+(-120*(1-f))+'%)';$('doli').style.transform='translateX('+(120*(1-f))+'%)'}}
-addEventListener('scroll',scroll,{passive:true});scroll();
+if(W.nav==='scroll'){addEventListener('scroll',scroll,{passive:true});scroll()}
+/* tap-through screens */
+var slideMode=W.nav!=='scroll',pages=[],at=0;
+function show(i){
+  if(i<0||i>=pages.length)return;var old=pages[at];at=i;var s=pages[i];
+  if(old!==s){old.classList.remove('cur');setTimeout(function(){if(pages[at]!==old)old.querySelectorAll('.rv,li').forEach(function(e){e.classList.remove('on')})},900)}
+  s.classList.add('cur');s.scrollTop=0;
+  s.querySelectorAll('.rv,li').forEach(function(e,k){e.style.transitionDelay=(.45+Math.min(k,9)*.18)+'s';e.classList.add('on')});
+  if(s.contains($('events'))){line.style.transition='height 2.4s .5s';line.style.height='100%'}else line.style.height='0';
+  if(s.querySelector('.hoop'))setTimeout(function(){if(pages[at]===s)burst(90)},1500);
+  [].forEach.call($('dots').children,function(d,k){d.className=k===i?'on':''});
+  $('prev').disabled=i===0;
+  $('next').textContent=i===pages.length-1?(en?'↺ Start again':'↺ फिर देखें'):(en?'Next ›':'आगे ›')}
+function startSlides(){
+  pages=[].filter.call(all$('main>section'),function(s){return !s.hidden});
+  document.body.classList.add('slides');$('nav').hidden=false;$('prev').textContent=en?'‹ Back':'‹ पीछे';
+  pages.forEach(function(){$('dots').appendChild(document.createElement('i'))});
+  $('prev').onclick=function(){show(at-1)};$('next').onclick=function(){show(at===pages.length-1?0:at+1)};
+  var x0,y0;addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)show(at+(dx<0?1:-1))},{passive:true});
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+  show(0)}
 /* music and opening */
 var m=$('music'),sb=$('sound'),wanted=true;
-m.src=(draft&&draft.musicUrl)||W.music||'music.mp3';
-m.onerror=function(){if(m.getAttribute('src')!=='music.mp3'){m.src='music.mp3';if(!$('cover')&&wanted)play()}};
+var list=(W.tracks&&W.tracks.length?W.tracks.map(function(t){return t.file}):[W.music||'music.mp3']);
+var pick=W.musicMode==='random'?Math.floor(Math.random()*list.length):Math.max(0,list.indexOf(W.music)),tries=0;
+function src(f){return (draft&&draft.urls&&draft.urls[f])||f}
+m.src=src(list[pick]);
+m.onerror=function(){if(++tries<list.length){pick=(pick+1)%list.length;m.src=src(list[pick]);if(!$('cover')&&wanted)play()}};
 function play(){var r=m.play();if(r)r.then(function(){sb.textContent='♫'}).catch(function(){sb.textContent='▶'})}
 sb.onclick=function(){if(m.paused){wanted=true;play()}else{wanted=false;m.pause();sb.textContent='🔇'}};
 document.addEventListener('visibilitychange',function(){if($('cover'))return;if(document.hidden)m.pause();else if(wanted)play()});
@@ -313,7 +370,7 @@ function open(){
   var c=$('cover'),v=$('veil');c.classList.add('open');
   setTimeout(function(){burst(120)},1800);
   setTimeout(function(){c.remove();v.classList.add('open-done');document.querySelector('.idol').style.cssText='opacity:1;transform:none';v.querySelector('h2').style.opacity=1},3400);
-  setTimeout(function(){v.classList.add('up');document.body.classList.remove('locked');scrollTo(0,0);watch();startRain()},5400);
+  setTimeout(function(){v.classList.add('up');document.body.classList.remove('locked');scrollTo(0,0);if(slideMode)startSlides();else watch();startRain()},5400);
   setTimeout(function(){v.remove()},7400);
 }
 $('openBtn').onclick=open;document.querySelector('.rb').onclick=open;
