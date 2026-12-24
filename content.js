@@ -14,10 +14,10 @@ window.WEDDING = {
   "dayLine": "हैदराबाद में शुभ सोमवार",
   "tithi": "सं. 2083, माघ बदी 3",
   "groom": "चि. शुभम्",
-  "groomGrand": "सुपौत्र : स्व. श्री पुरणमलजी डाड – श्रीमती राजाबाई डाड",
+  "groomGrand": "सुपौत्र : स्व. श्री पुरणमलजी डाड –  स्व. श्रीमती राजाबाई डाड",
   "groomParents": "सुपुत्र : जगदीशप्रसाद डाड – सौ. संगीता डाड",
   "bride": "चि. सौ. कां. श्रुति",
-  "brideGrand": "सुपौत्री : स्व. श्री विठ्ठलदासजी सोनी – श्रीमती कांता देवी सोनी",
+  "brideGrand": "सुपौत्री : स्व. श्री विठ्ठलदासजी सोनी – स्व. श्रीमती कांता देवी सोनी",
   "brideParents": "सुपुत्री : श्री उमेशजी सोनी – श्रीमती कविता देवी सोनी",
   "greeting": "मान्यवर महोदय,",
   "blessing": "श्री लक्ष्मीनारायण भगवान की असीम कृपा से हमारे यहाँ",
@@ -135,10 +135,10 @@ window.WEDDING = {
     "senderName": "Puranmal Jagdish Prasad Dad",
     "senderAddress": "Chappal Bazar, Kachiguda, Hyderabad (Telangana)",
     "whatsappAll": "Dear {name},\n\nWith great joy, I invite you to my wedding with Shruti on Monday, 25 January 2027, in Hyderabad. It would mean a lot to have you with us for the celebrations.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham",
-    "whatsappReception": "Dear {name},\n\nWith great joy, I invite you to the reception and dinner for my wedding with Shruti on Monday, 25 January 2027, from 8:31 PM, in Hyderabad. It would mean a lot to have you with us.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham"
+    "whatsappReception": "Hello {name},\n\nWith great joy, I invite you to the reception and dinner for my wedding with Shruti on Monday, 25 January 2027, from 8:31 PM, in Hyderabad. It would mean a lot to have you with us.\n\nOpen your invitation:\n{link}\n\nWarm regards,\nShubham"
   },
-  "whatsappAll": "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के शुभ विवाह में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}",
-  "whatsappReception": "🙏 सादर निमंत्रण 🙏\n\n{name}\n\nचि. शुभम् संग चि. सौ. कां. श्रुति के विवाह के स्वागत समारोह एवं प्रीतिभोज में आप सादर आमंत्रित हैं ।\n\nनिमंत्रण खोलें:\n{link}",
+  "whatsappAll": "🌸 अपनों का साथ, खुशियों की सौगात 🌸\n\nआदरणीय {name},\n\nईश्वर की कृपा एवं बड़ों के आशीर्वाद से चि. शुभम् एवं चि. सौ. कां. श्रुति परिणय सूत्र में बंधने जा रहे हैं।अवसर पर आपको सपरिवार आमंत्रित करते हुए हमें अत्यंत हर्ष हो रहा है।\n\nआपकी उपस्थिति से हमारी खुशियाँ और भी बढ़ जाएँगी। कृपया सपरिवार पधारें, आपका इंतज़ार रहेगा।\n\n💌 विवाह निमंत्रण: {link}",
+  "whatsappReception": "🌸 अपनों का साथ, खुशियों की सौगात 🌸\n\nआदरणीय {name},\n\nईश्वर की कृपा एवं बड़ों के आशीर्वाद से चि. शुभम् एवं चि. सौ. कां. श्रुति परिणय सूत्र में बंधने जा रहे हैं।अवसर पर आपको सपरिवार आमंत्रित करते हुए हमें अत्यंत हर्ष हो रहा है।\n\nआपकी उपस्थिति से हमारी खुशियाँ और भी बढ़ जाएँगी। कृपया सपरिवार पधारें, आपका इंतज़ार रहेगा।\n\n💌 विवाह निमंत्रण: {link}",
   "tracks": [
     {
       "file": "upload-1798094679810-7.mp3",
